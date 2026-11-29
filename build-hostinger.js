@@ -28,3 +28,15 @@ for (const name of ['config.php', 'database.php', 'auth.php', 'cms.php', '.htacc
   fs.copyFileSync(path.join(backend, 'private', name), path.join(privateTarget, name));
 }
 console.log('Packaged the PHP CMS, media endpoint, and rewrite rules for Apache hosting (without local secrets).');
+
+const archivePath = path.join(workspace, 'hostinger-dist.zip');
+const archiveScript = [
+  'from pathlib import Path',
+  'from zipfile import ZipFile, ZIP_DEFLATED',
+  "root = Path('hostinger-dist')",
+  "with ZipFile('hostinger-dist.zip', 'w', ZIP_DEFLATED) as archive:",
+  '    for file in root.rglob("*"):',
+  '        if file.is_file(): archive.write(file, file.relative_to(root).as_posix())',
+].join('\n');
+execFileSync('python.exe', ['-c', archiveScript], { stdio: 'inherit' });
+console.log(`Created ${path.basename(archivePath)} from the current hostinger-dist/.`);
