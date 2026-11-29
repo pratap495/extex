@@ -14,6 +14,90 @@ function cms_page(PDO $pdo, string $slug): ?array
     return $page ?: null;
 }
 
+/** Use the supplied device-specific site photo when its file is present. */
+function cms_responsive_photo_slots(string $slug): array
+{
+    $slots = [['name'=>'site-logo', 'label'=>'Site logo', 'area'=>'logos', 'key'=>'logo']];
+    $products = ['profiles'=>'1','pipes'=>'2','tubes'=>'3','rods'=>'4','plates'=>'5','railing'=>'6','motors'=>'7','floor-strips'=>'8','office-partition'=>'9','extrusions'=>'10','industrial'=>'11','solar-sections'=>'12'];
+    $banners = ['home'=>['01','Home banner'], 'about'=>['02','About Us banner'], 'products'=>['03','Products banner'], 'capabilities'=>['04','Capabilities banner'], 'partners-procurement'=>['05','Partners banner'], 'sales-marketing'=>['06','Sales banner'], 'gallery'=>['07','Gallery banner']];
+    $banner = $banners[$slug] ?? (isset($products[$slug]) ? ['03','Products banner'] : null);
+    if ($banner) $slots[] = ['name'=>'banner-' . ($slug === 'home' ? 'home' : ($slug === 'about' ? 'about' : (isset($products[$slug]) ? 'products' : $slug))), 'label'=>$banner[1], 'area'=>'banners', 'key'=>$banner[0]];
+    if ($slug === 'home') {
+        $slots[] = ['name'=>'home-about', 'label'=>'Home: About Us image', 'area'=>'home', 'key'=>'about-us'];
+        foreach (['1'=>'Discuss Your Requirements','2'=>'Explore Design & Materials','3'=>'Manufacturing & Fabrication'] as $number=>$label) $slots[] = ['name'=>'home-process-' . $number, 'label'=>'Home process: ' . $label, 'area'=>'home-process', 'key'=>$number . '-' . strtolower(str_replace([' & ', ' '], ['-', '-'], $label))];
+        foreach ($products as $id=>$number) $slots[] = ['name'=>'product-' . $number, 'label'=>'Product: ' . ucwords(str_replace('-', ' ', $id)), 'area'=>'products', 'key'=>$number];
+    } elseif ($slug === 'products') {
+        foreach ($products as $id=>$number) $slots[] = ['name'=>'product-' . $number, 'label'=>'Product: ' . ucwords(str_replace('-', ' ', $id)), 'area'=>'products', 'key'=>$number];
+    } elseif (isset($products[$slug])) {
+        $number = $products[$slug];
+        $slots[] = ['name'=>'product-' . $number, 'label'=>'Product: ' . ucwords(str_replace('-', ' ', $slug)), 'area'=>'products', 'key'=>$number];
+    }
+    if ($slug === 'capabilities') {
+        foreach (['1'=>'Aluminium Profile Cutting','2'=>'Aluminium Fabrication','3'=>'Custom Profile Design','4'=>'Aluminium Extrusion','5'=>'Custom Manufacturing'] as $number=>$label) $slots[] = ['name'=>'capability-' . $number, 'label'=>'Capability: ' . $label, 'area'=>'capabilities', 'key'=>$number];
+    }
+    if ($slug === 'about') $slots[] = ['name'=>'company-about', 'label'=>'About Us: company image', 'area'=>'company', 'key'=>'about-us'];
+    if ($slug === 'partners-procurement') $slots[] = ['name'=>'partners-main', 'label'=>'Partners & Procurement image', 'area'=>'partners', 'key'=>'partners-procurement'];
+    if ($slug === 'sales-marketing') $slots[] = ['name'=>'sales-main', 'label'=>'Sales & Marketing image', 'area'=>'sales', 'key'=>'sales-marketing'];
+    return $slots;
+}
+
+function cms_site_photo(string $area, string $key, ?PDO $pdo = null, ?string $slotName = null): array
+{
+    static $responsiveTableAvailable = [];
+    static $assignmentCache = [];
+    $root = dirname(__DIR__, 2);
+    $photos = [];
+    foreach (['desktop', 'tablet', 'mobile'] as $device) {
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
+            $relative = 'assets/website-photos/' . $device . '/' . $area . '/' . $key . '.' . $extension;
+            if (is_file($root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative))) {
+                $photos[$device] = app_url('/' . $relative);
+                break;
+            }
+        }
+    }
+    if ($pdo instanceof PDO && $slotName !== null && $slotName !== '') {
+        $connectionId = spl_object_id($pdo);
+        if (!array_key_exists($connectionId, $responsiveTableAvailable)) {
+            try { $pdo->query('SELECT 1 FROM cms_responsive_photos LIMIT 0'); $responsiveTableAvailable[$connectionId] = true; }
+            catch (Throwable $exception) { $responsiveTableAvailable[$connectionId] = false; }
+        }
+        $cacheKey = $connectionId . ':' . $slotName;
+        if ($responsiveTableAvailable[$connectionId] && !array_key_exists($cacheKey, $assignmentCache)) {
+            $query = $pdo->prepare('SELECT desktop_key, tablet_key, mobile_key FROM cms_responsive_photos WHERE slot_name=:slot LIMIT 1');
+            $query->execute(['slot'=>$slotName]);
+            $assignmentCache[$cacheKey] = $query->fetch() ?: [];
+        }
+        if ($responsiveTableAvailable[$connectionId]) {
+            $row = $assignmentCache[$cacheKey] ?? [];
+            if ($row) foreach (['desktop'=>'desktop_key','tablet'=>'tablet_key','mobile'=>'mobile_key'] as $device=>$column) {
+                if (!empty($row[$column])) $photos[$device] = app_url('/media.php?key=' . rawurlencode((string)$row[$column]));
+            }
+        }
+    }
+    return count($photos) === 3 ? $photos : [];
+}
+
+function cms_replace_photo(DOMDocument $dom, DOMXPath $xpath, string $query, string $area, string $key, ?PDO $pdo = null, ?string $slotName = null): void
+{
+    $photos = cms_site_photo($area, $key, $pdo, $slotName);
+    if (!$photos) return;
+    foreach ($xpath->query($query) as $image) {
+        if (!$image instanceof DOMElement || !$image->parentNode) continue;
+        $picture = $dom->createElement('picture');
+        $picture->setAttribute('class', trim($image->getAttribute('class') . ' responsive-photo'));
+        foreach ([['mobile', '(max-width: 600px)'], ['tablet', '(max-width: 1024px)']] as [$device, $media]) {
+            $source = $dom->createElement('source');
+            $source->setAttribute('media', $media);
+            $source->setAttribute('srcset', $photos[$device]);
+            $picture->appendChild($source);
+        }
+        $image->setAttribute('src', $photos['desktop']);
+        $picture->appendChild($image->cloneNode(true));
+        $image->parentNode->replaceChild($picture, $image);
+    }
+}
+
 function cms_pages(PDO $pdo): array
 {
     return $pdo->query('SELECT slug, page_name, sort_order, is_active, show_in_nav FROM cms_pages ORDER BY sort_order, page_name, slug')->fetchAll();
@@ -127,6 +211,9 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
     $head = $dom->getElementsByTagName('head')->item(0);
     $body = $dom->getElementsByTagName('body')->item(0);
     if ($head) {
+        foreach ($xpath->query('//link[contains(@href,"styles.css")]') as $stylesheet) {
+            $stylesheet->setAttribute('href', app_url('/styles.css?v=20261129-2'));
+        }
         if (!$xpath->query('//link[contains(concat(" ",normalize-space(@rel)," ")," icon ")]')->length) {
             $icon = $dom->createElement('link');
             $icon->setAttribute('rel', 'icon');
@@ -179,6 +266,62 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
         }
     }
     if ($body) {
+        $slug = (string)($settings['slug'] ?? '');
+        $productPhotos = [
+            'profiles'=>'1', 'pipes'=>'2', 'tubes'=>'3', 'rods'=>'4', 'plates'=>'5', 'railing'=>'6',
+            'motors'=>'7', 'floor-strips'=>'8', 'office-partition'=>'9', 'extrusions'=>'10',
+            'industrial'=>'11', 'solar-sections'=>'12',
+        ];
+        $bannerSlug = match ($slug) {
+            'home' => '01', 'about' => '02', 'products' => '03', 'capabilities' => '04',
+            'partners-procurement' => '05', 'sales-marketing' => '06', 'gallery' => '07',
+            default => (isset($productPhotos[$slug]) ? '03' : ''),
+        };
+        if ($bannerSlug !== '') {
+            $heroQuery = $slug === 'home'
+                ? '//*[contains(concat(" ",normalize-space(@class)," ")," hero-image ")]'
+                : '//*[contains(concat(" ",normalize-space(@class)," ")," about-hero-image ")]';
+            $bannerSlot = 'banner-' . ($slug === 'home' ? 'home' : ($slug === 'about' ? 'about' : (isset($productPhotos[$slug]) ? 'products' : $slug)));
+            cms_replace_photo($dom, $xpath, $heroQuery, 'banners', $bannerSlug, $pdo, $bannerSlot);
+        }
+        cms_replace_photo($dom, $xpath, '//*[contains(concat(" ",normalize-space(@class)," ")," logo ")]//img', 'logos', 'logo', $pdo, 'site-logo');
+        cms_replace_photo($dom, $xpath, '//*[contains(concat(" ",normalize-space(@class)," ")," footer-contact ")]//a[1]//img', 'logos', 'logo', $pdo, 'site-logo');
+
+        if ($slug === 'home') {
+            cms_replace_photo($dom, $xpath, '//*[@id="about"]//*[contains(concat(" ",normalize-space(@class)," ")," about-main ")]', 'home', 'about-us', $pdo, 'home-about');
+            foreach (['1'=>'1-discuss-your-requirements', '2'=>'2-explore-design-materials', '3'=>'3-manufacturing-fabrication'] as $position => $key) {
+                cms_replace_photo($dom, $xpath, '(//*[@id="process"]//*[contains(concat(" ",normalize-space(@class)," ")," process-card ")][' . $position . ']//img)', 'home-process', $key, $pdo, 'home-process-' . $position);
+            }
+        }
+        if (isset($productPhotos[$slug])) {
+            cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," detail-main-image ")]', 'products', $productPhotos[$slug], $pdo, 'product-' . $productPhotos[$slug]);
+        }
+        if (in_array($slug, ['home', 'products'], true)) {
+            $catalogIds = [
+                'profiles'=>'1', 'pipes'=>'2', 'tubes'=>'3', 'rods'=>'4', 'plates'=>'5', 'railing'=>'6',
+                'motors'=>'7', 'floor-strips'=>'8', 'office-partition'=>'9', 'extrusions'=>'10',
+                'industrial'=>'11', 'solar'=>'12',
+            ];
+            foreach ($catalogIds as $id => $key) {
+                $cardId = $slug === 'home' ? 'home-product-' . $id : $id;
+                cms_replace_photo($dom, $xpath, '//*[@id="' . $cardId . '"]//img', 'products', $key, $pdo, 'product-' . $key);
+            }
+        }
+        if ($slug === 'capabilities') {
+            foreach (['cutting'=>'1', 'fabrication'=>'2', 'profile-design'=>'3', 'extrusion'=>'4', 'custom-manufacturing'=>'5'] as $id => $key) {
+                cms_replace_photo($dom, $xpath, '//*[@id="' . $id . '"]//img', 'capabilities', $key, $pdo, 'capability-' . $key);
+            }
+        }
+        if ($slug === 'about') {
+            cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," company-main-image ")]', 'company', 'about-us', $pdo, 'company-about');
+        }
+        if ($slug === 'partners-procurement') {
+            cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]', 'partners', 'partners-procurement', $pdo, 'partners-main');
+        }
+        if ($slug === 'sales-marketing') {
+            cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]', 'sales', 'sales-marketing', $pdo, 'sales-main');
+        }
+
         $homeProductImages = [
             'railing' => ['product-railing.webp', 'Aluminium railing installed on a modern terrace'],
             'floor-strips' => ['product-floor-strips.webp', 'Aluminium floor transition strips and edge profiles'],

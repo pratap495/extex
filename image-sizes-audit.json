@@ -1,0 +1,4004 @@
+{
+  "about.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero",
+        "size": "390 × 471"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "company-main-image",
+        "parent": "company-images reveal ready visible",
+        "size": "315 × 390"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "company-detail-image",
+        "parent": "company-images reveal ready visible",
+        "size": "203 × 165"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "company-why-visual reveal ready",
+        "size": "350 × 400"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "",
+        "size": "350 × 230"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "",
+        "size": "350 × 230"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "",
+        "size": "350 × 230"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "",
+        "size": "350 × 230"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero",
+        "size": "768 × 522"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "company-main-image",
+        "parent": "company-images reveal ready visible",
+        "size": "302 × 520"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "company-detail-image",
+        "parent": "company-images reveal ready visible",
+        "size": "192 × 210"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "company-why-visual reveal ready",
+        "size": "332 × 570"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "",
+        "size": "345 × 210"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "",
+        "size": "345 × 210"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "",
+        "size": "345 × 210"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "",
+        "size": "345 × 210"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 72"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero",
+        "size": "1440 × 552"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "company-main-image",
+        "parent": "company-images reveal ready visible",
+        "size": "539 × 520"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "company-detail-image",
+        "parent": "company-images reveal ready visible",
+        "size": "345 × 210"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "company-why-visual reveal ready",
+        "size": "594 × 570"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "",
+        "size": "305 × 210"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "",
+        "size": "305 × 210"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "",
+        "size": "305 × 210"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "",
+        "size": "305 × 210"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 72"
+      }
+    ]
+  },
+  "aluminium-extrusion-explained.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 537"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 500"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 561"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "aluminium-profile-cutting-guide.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 537"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 500"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 561"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "aluminium-profile-selection.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 537"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 500"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 561"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "apply-upload-resume.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 501"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "334 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "601 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "blogs.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 410"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 456"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 487"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "capabilities.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 487"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready visible",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready visible",
+        "size": "331 × 390"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "331 × 390"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "331 × 390"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "331 × 390"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "331 × 390"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready visible",
+        "size": "593 × 390"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "593 × 390"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "593 × 390"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "593 × 390"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "capability-photo",
+        "parent": "capability-image reveal ready",
+        "size": "593 × 390"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "careers.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 516"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 544"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "contact.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 459"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "custom-aluminium-profile-design.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 537"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 500"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 561"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "extrusions.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 731"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 647"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "fabrication.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 530"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "433 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "918 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "flat-rolled.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 487"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 544"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "floor-strips.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 645"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 575"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "gallery.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 487"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready visible",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/product-banner.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "350 × 219"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready visible",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready visible",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/product-banner.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "345 × 259"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/product-banner.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "gallery-card reveal ready",
+        "size": "408 × 306"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "index.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "hero-image",
+        "parent": "hero",
+        "size": "403 × 582"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "about-main",
+        "parent": "about-visual reveal ready visible",
+        "size": "350 × 380"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "274 × 190"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "274 × 190"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "274 × 190"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "296 × 310"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "hero-image",
+        "parent": "hero",
+        "size": "793 × 867"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "about-main",
+        "parent": "about-visual reveal ready",
+        "size": "708 × 540"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "171 × 190"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "171 × 190"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "171 × 190"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "280 × 1467"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "280 × 1467"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "210 × 360"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 72"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "hero-image",
+        "parent": "hero",
+        "size": "1467 × 866"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "about-main",
+        "parent": "about-visual reveal ready",
+        "size": "586 × 540"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "319 × 190"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "319 × 190"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "ribbon-image",
+        "size": "319 × 190"
+      },
+      {
+        "src": "assets/why-factory.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "323 × 975"
+      },
+      {
+        "src": "assets/why-team.webp",
+        "cls": "",
+        "parent": "why-layout",
+        "size": "323 × 975"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/auto-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/railway-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/power-hires.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "270 × 360"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 72"
+      }
+    ]
+  },
+  "industrial.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 674"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "industries.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 530"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/auto.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/railway.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/power.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "350 × 390"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready visible",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/auto.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready visible",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/railway.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/power.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "342 × 420"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/heavy.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/auto.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/railway.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/power.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/motor.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/machine.webp",
+        "cls": "",
+        "parent": "industry-card reveal ready",
+        "size": "408 × 470"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "login.html": {
+    "390": [
+      {
+        "src": "/assets/logo.webp",
+        "cls": "",
+        "parent": "login-route-logo",
+        "size": "107 × 18"
+      }
+    ],
+    "768": [
+      {
+        "src": "/assets/logo.webp",
+        "cls": "",
+        "parent": "login-route-logo",
+        "size": "107 × 18"
+      }
+    ],
+    "1440": [
+      {
+        "src": "/assets/logo.webp",
+        "cls": "",
+        "parent": "login-route-logo",
+        "size": "107 × 18"
+      }
+    ]
+  },
+  "materials.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 501"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "433 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "918 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "motors.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 660"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 647"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "office-partition.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 703"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 647"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "our-clients.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 459"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "our-team.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 487"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "partners-procurement.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 501"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "334 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "601 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "perforated-aluminium.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 530"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "pipes.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 575"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "plates.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "products.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 459"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "350 × 235"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "223 × 240"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain5.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-railing.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-floor-strips.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/windows.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/extrusions.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/industrial.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/product-solar-sections.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/flat-rolled_.webp",
+        "cls": "",
+        "parent": "product-image",
+        "size": "403 × 240"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "profile-cutting.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 530"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 544"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "433 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/balocchain4.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "918 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "profile-design.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 530"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "433 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "918 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "profiles.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 575"
+      },
+      {
+        "src": "assets/balocchain1.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "quality.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 459"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 75"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 72"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "railing.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "rods.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 575"
+      },
+      {
+        "src": "assets/balocchain2.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "sales-marketing.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 487"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "334 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/about-image-5585.webp",
+        "cls": "business-image",
+        "parent": "reveal ready visible",
+        "size": "601 × 280"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "solar-sections.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 660"
+      },
+      {
+        "src": "assets/solar.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 647"
+      },
+      {
+        "src": "assets/solar.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 609"
+      },
+      {
+        "src": "assets/solar.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "tubes.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 631"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "350 × 300"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 613"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready",
+        "size": "332 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 575"
+      },
+      {
+        "src": "assets/tubes.webp",
+        "cls": "detail-main-image",
+        "parent": "reveal ready visible",
+        "size": "594 × 430"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  },
+  "upload-resume.html": {
+    "390": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "195 × 53"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "390 × 459"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "260 × 70"
+      }
+    ],
+    "768": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "210 × 57"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "768 × 510"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ],
+    "1440": [
+      {
+        "src": "assets/logo.webp",
+        "cls": "",
+        "parent": "logo",
+        "size": "215 × 58"
+      },
+      {
+        "src": "assets/home-banner_1835.webp",
+        "cls": "about-hero-image",
+        "parent": "about-hero page-banner",
+        "size": "1440 × 541"
+      },
+      {
+        "src": "assets/ftrlogo_1202.webp",
+        "cls": "",
+        "parent": "",
+        "size": "250 × 68"
+      }
+    ]
+  }
+}

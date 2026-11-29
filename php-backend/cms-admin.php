@@ -18,6 +18,13 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS cms_content_items (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX section_order (section, sort_order, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+$pdo->exec("CREATE TABLE IF NOT EXISTS cms_responsive_photos (
+    slot_name VARCHAR(80) NOT NULL PRIMARY KEY,
+    desktop_key VARCHAR(190) NOT NULL DEFAULT '',
+    tablet_key VARCHAR(190) NOT NULL DEFAULT '',
+    mobile_key VARCHAR(190) NOT NULL DEFAULT '',
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 $contentColumns = array_column($pdo->query('SHOW COLUMNS FROM cms_content_items')->fetchAll(), 'Field');
 if (!in_array('article_slug', $contentColumns, true)) $pdo->exec("ALTER TABLE cms_content_items ADD COLUMN article_slug VARCHAR(180) NOT NULL DEFAULT ''");
 if (!in_array('article_body', $contentColumns, true)) $pdo->exec("ALTER TABLE cms_content_items ADD COLUMN article_body MEDIUMTEXT NOT NULL");
@@ -165,6 +172,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
             }
+        } elseif ($action === 'save_responsive_photo') {
+            $slotName = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_POST['slot_name'] ?? '')));
+            $allowedSlot = null;
+            foreach (cms_responsive_photo_slots($pageSlug) as $slot) if ($slot['name'] === $slotName) $allowedSlot = $slot;
+            if (!$allowedSlot) {
+                $error = 'Choose a responsive image set from this page.';
+            } else {
+                $existingQuery = $pdo->prepare('SELECT desktop_key, tablet_key, mobile_key FROM cms_responsive_photos WHERE slot_name=:slot LIMIT 1');
+                $existingQuery->execute(['slot'=>$slotName]);
+                $existing = $existingQuery->fetch() ?: ['desktop_key'=>'','tablet_key'=>'','mobile_key'=>''];
+                $files = $_FILES['variant_upload'] ?? [];
+                $selectedKeys = $_POST['variant_key'] ?? [];
+                $variants = [];
+                foreach (['desktop','tablet','mobile'] as $device) {
+                    $column = $device . '_key';
+                    $upload = $files[$device] ?? null;
+                    $hasUpload = $upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+                    $selectedKey = trim((string)($selectedKeys[$device] ?? ''));
+                    if ($hasUpload) {
+                        if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] > 8 * 1024 * 1024) {
+                            $error = 'Each responsive image must be smaller than 8 MB.';
+                            break;
+                        }
+                        $mime = (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']);
+                        if (!in_array($mime, ['image/webp','image/png','image/jpeg','image/gif'], true) || @getimagesize($upload['tmp_name']) === false) {
+                            $error = 'Use valid WEBP, PNG, JPEG, or GIF images for all device sizes.';
+                            break;
+                        }
+                        $variants[$device] = ['upload'=>$upload, 'mime'=>$mime];
+                    } elseif ($selectedKey !== '') {
+                        $check = $pdo->prepare('SELECT 1 FROM cms_media WHERE media_key=:key');
+                        $check->execute(['key'=>$selectedKey]);
+                        if (!$check->fetchColumn()) { $error = 'Choose an image that is stored in the image library.'; break; }
+                        $variants[$device] = ['key'=>$selectedKey];
+                    } else {
+                        $variants[$device] = ['key'=>(string)$existing[$column]];
+                    }
+                }
+                if ($error === '') {
+                    try {
+                        $pdo->beginTransaction();
+                        $keys = [];
+                        foreach ($variants as $device=>$variant) {
+                            if (isset($variant['upload'])) {
+                                $upload = $variant['upload'];
+                                $original = basename((string)$upload['name']);
+                                $safeBase = strtolower((string)preg_replace('/[^a-zA-Z0-9]+/', '-', pathinfo($original, PATHINFO_FILENAME)));
+                                $extension = ['image/webp'=>'webp','image/png'=>'png','image/jpeg'=>'jpg','image/gif'=>'gif'][$variant['mime']];
+                                $key = trim($safeBase, '-') . '-' . bin2hex(random_bytes(4)) . '.' . $extension;
+                                $insert = $pdo->prepare('INSERT INTO cms_media (media_key,file_name,mime_type,alt_text,data) VALUES (:key,:name,:mime,:alt,:data)');
+                                $insert->bindValue(':key', $key);
+                                $insert->bindValue(':name', $original);
+                                $insert->bindValue(':mime', $variant['mime']);
+                                $insert->bindValue(':alt', mb_substr($allowedSlot['label'] . ' (' . $device . ')', 0, 255));
+                                $insert->bindValue(':data', file_get_contents($upload['tmp_name']), PDO::PARAM_LOB);
+                                $insert->execute();
+                                $keys[$device] = $key;
+                            } else {
+                                $keys[$device] = (string)$variant['key'];
+                            }
+                        }
+                        if (isset($_POST['reset_to_files'])) $keys = ['desktop'=>'','tablet'=>'','mobile'=>''];
+                        $save = $pdo->prepare('INSERT INTO cms_responsive_photos (slot_name,desktop_key,tablet_key,mobile_key) VALUES (:slot,:desktop,:tablet,:mobile) ON DUPLICATE KEY UPDATE desktop_key=VALUES(desktop_key),tablet_key=VALUES(tablet_key),mobile_key=VALUES(mobile_key)');
+                        $save->execute(['slot'=>$slotName,'desktop'=>$keys['desktop'],'tablet'=>$keys['tablet'],'mobile'=>$keys['mobile']]);
+                        $pdo->commit();
+                        header('Location: ' . app_url('/admin?page=' . rawurlencode($pageSlug) . '&responsive_saved=1'), true, 303);
+                        exit;
+                    } catch (Throwable $exception) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
+                        error_log('Responsive photo update failed for slot ' . $slotName . ': ' . $exception->getMessage());
+                        $error = 'The responsive images could not be saved. Check the database connection and server logs, then try again.';
+                    }
+                }
+            }
         } elseif ($action === 'upload_image') {
             $file = $_FILES['image'] ?? null;
             if (!$file || $file['error'] !== UPLOAD_ERR_OK || $file['size'] > 8 * 1024 * 1024) {
@@ -204,13 +285,16 @@ if (!$page) {
     exit('CMS has not been initialized. Run php-backend/cms-install.php from the XAMPP shell.');
 }
 $media = $pdo->query('SELECT media_key, file_name, mime_type, alt_text FROM cms_media ORDER BY uploaded_at DESC, id DESC')->fetchAll();
+$responsiveSlots = cms_responsive_photo_slots($pageSlug);
+$responsiveAssignments = [];
+foreach ($pdo->query('SELECT slot_name, desktop_key, tablet_key, mobile_key FROM cms_responsive_photos')->fetchAll() as $assignment) $responsiveAssignments[(string)$assignment['slot_name']] = $assignment;
 $siteSettings = cms_site_settings($pdo);
 $socialLinks = cms_social_links($pdo);
 $previewSettings = $page;
 $previewSettings['is_active'] = 1;
 $preview = cms_render_html((string)$page['document_html'], $previewSettings, $pages, $siteSettings, $socialLinks, $pdo);
 $token = csrf_token();
-$message = isset($_GET['saved']) ? 'Page saved.' : (isset($_GET['uploaded']) ? 'Image stored in the database.' : (isset($_GET['item_added']) ? 'New item added.' : (isset($_GET['item_updated']) ? 'Item updated.' : (isset($_GET['item_deleted']) ? 'Item deleted.' : ''))));
+$message = isset($_GET['saved']) ? 'Page saved.' : (isset($_GET['responsive_saved']) ? 'Responsive images saved to the database.' : (isset($_GET['uploaded']) ? 'Image stored in the database.' : (isset($_GET['item_added']) ? 'New item added.' : (isset($_GET['item_updated']) ? 'Item updated.' : (isset($_GET['item_deleted']) ? 'Item deleted.' : '')))));
 $contentItems = in_array($page['slug'], ['blogs','gallery'], true) ? $pdo->prepare('SELECT * FROM cms_content_items WHERE section=:section ORDER BY sort_order,id') : null;
 if ($contentItems) { $contentItems->execute(['section'=>$page['slug']]); $contentItems=$contentItems->fetchAll(); } else $contentItems=[];
 $metaDoc = new DOMDocument();
@@ -264,6 +348,7 @@ libxml_use_internal_errors($previousLibxmlSetting);
     .cms-format-toolbar{display:flex;align-items:end;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid #e5e9e1;border-radius:10px;margin:12px 0}.cms-format-toolbar label{display:grid;gap:5px;font-weight:600}.cms-format-toolbar select,.cms-format-toolbar button{padding:8px 11px;border:1px solid #d9e1d4;border-radius:7px;background:#fff;cursor:pointer}.cms-format-toolbar button:hover{background:#f3f7ef}
     .cms-item-remove{border:1px solid #b42318!important;border-radius:7px;background:#fff!important;color:#b42318;padding:9px 12px;font-weight:700;cursor:pointer}.cms-item-remove:hover{background:#fff1f0!important}
     .cms-page{min-height:100vh;background:#f3f7ef;padding:34px 0 80px}.cms-wrap{width:min(1500px,calc(100% - 40px));margin:auto}.cms-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.cms-head p{margin-top:8px}.cms-actions{display:flex;gap:12px;align-items:center}.cms-card{background:#fff;border:1px solid #e5e9e1;border-radius:16px;padding:24px;margin-bottom:22px}.cms-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.cms-editor-frame{display:block;width:100%;height:70vh;border:1px solid #d9e1d4;border-radius:10px;background:white}.cms-notice{padding:12px 16px;border-radius:8px;background:#e5f2dc;margin-bottom:18px}.cms-error{background:#fde8e7;color:#842c26}.cms-upload{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.cms-upload label,.cms-page-fields label{display:grid;gap:6px;font-weight:600}.cms-upload input,.cms-page-fields input{padding:10px;border:1px solid #d9e1d4;border-radius:7px}.cms-page-fields{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:18px}.cms-page-fields[hidden]{display:none}.cms-page-fields input{width:100%}.cms-section-list{display:grid;gap:9px;margin-top:16px}.cms-section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e5e9e1;border-radius:10px;padding:12px 14px}.cms-section-row span{font-weight:600}.cms-section-row[aria-hidden="true"]{opacity:.55}.cms-section-row button{border:1px solid #d9e1d4;border-radius:7px;background:#fff;padding:7px 10px;cursor:pointer}.cms-section-actions{display:flex;gap:6px;flex-wrap:wrap}.cms-media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}.cms-media-item{border:1px solid #e5e9e1;border-radius:12px;padding:12px;min-width:0}.cms-media-item img{width:100%;height:130px;object-fit:cover;border-radius:8px;background:#f3f7ef}.cms-media-item strong{display:block;margin-top:8px;overflow-wrap:anywhere}.cms-media-item small{display:block;color:#757f8b;margin:4px 0 10px;overflow-wrap:anywhere}.cms-note{margin-top:12px;font-size:14px}.cms-help{max-width:950px}.cms-help li{margin:6px 0;color:#59666e}@media(max-width:700px){.cms-head,.cms-toolbar{align-items:flex-start;flex-direction:column}.cms-editor-frame{height:65vh;min-height:520px}.cms-section-row{align-items:flex-start;flex-direction:column}.cms-card{padding:16px}.cms-wrap{width:calc(100% - 24px)}.cms-page-fields{grid-template-columns:1fr}}
+    .responsive-photo-manager{display:grid;gap:12px}.responsive-photo-slot{border:1px solid #d9e1d4;border-radius:10px;padding:12px 14px}.responsive-photo-slot summary{cursor:pointer;font-weight:700}.responsive-photo-slot summary span{margin-left:8px;color:#757f8b;font-size:13px;font-weight:500}.responsive-photo-slot form{margin-top:14px}.responsive-photo-variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.responsive-photo-variant{display:grid;align-content:start;gap:8px;min-width:0}.responsive-photo-variant h3{font-size:16px}.responsive-photo-variant img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f3f7ef}.responsive-photo-variant label{display:grid;gap:5px;font-size:13px;font-weight:600}.responsive-photo-variant input,.responsive-photo-variant select{width:100%;min-width:0;padding:8px;border:1px solid #d9e1d4;border-radius:7px}.responsive-photo-variant small{color:#757f8b;overflow-wrap:anywhere}.responsive-photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}@media(max-width:700px){.responsive-photo-variants{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="cms-page">
@@ -310,6 +395,17 @@ libxml_use_internal_errors($previousLibxmlSetting);
     <textarea id="homepage-content" name="document_html" hidden><?= h((string)$page['document_html']) ?></textarea>
     <button class="button" type="submit">Save page to database</button>
   </form>
+  <section class="cms-card" aria-labelledby="responsive-images-title"><h2 id="responsive-images-title">Responsive page images</h2><p class="cms-note">The extracted desktop, tablet, and mobile images are shown as the current defaults. Uploading a replacement stores that version in the CMS database. Leave a device unchanged to keep its current image.</p>
+    <div class="responsive-photo-manager">
+    <?php foreach ($responsiveSlots as $responsiveSlot): $slotImages = cms_site_photo($responsiveSlot['area'], $responsiveSlot['key'], $pdo, $responsiveSlot['name']); $assignment = $responsiveAssignments[$responsiveSlot['name']] ?? []; ?>
+      <details class="responsive-photo-slot"><summary><?= h($responsiveSlot['label']) ?> <span>Desktop · Tablet · Mobile</span></summary><form method="post" enctype="multipart/form-data" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="save_responsive_photo"><input type="hidden" name="page" value="<?= h($pageSlug) ?>"><input type="hidden" name="slot_name" value="<?= h($responsiveSlot['name']) ?>"><div class="responsive-photo-variants">
+        <?php foreach (['desktop'=>'Desktop','tablet'=>'Tablet','mobile'=>'Mobile'] as $device=>$deviceLabel): $imageUrl = $slotImages[$device] ?? ''; $savedKey = (string)($assignment[$device . '_key'] ?? ''); ?>
+          <div class="responsive-photo-variant"><h3><?= h($deviceLabel) ?> view</h3><?php if ($imageUrl !== ''): ?><img src="<?= h($imageUrl) ?>" alt="Current <?= h(strtolower($deviceLabel)) ?> image for <?= h($responsiveSlot['label']) ?>" loading="lazy"><?php else: ?><p class="cms-note">No image is configured for this view.</p><?php endif; ?><label>Upload replacement<input type="file" name="variant_upload[<?= h($device) ?>]" accept="image/webp,image/png,image/jpeg,image/gif"></label><label>Or choose from the database<select name="variant_key[<?= h($device) ?>]"><option value="">Keep current image</option><?php foreach ($media as $libraryImage): ?><option value="<?= h($libraryImage['media_key']) ?>" <?= $savedKey === $libraryImage['media_key'] ? 'selected' : '' ?>><?= h($libraryImage['file_name']) ?></option><?php endforeach; ?></select></label><?php if ($savedKey === ''): ?><small>Current image: site files</small><?php else: ?><small>Current image: database (<?= h($savedKey) ?>)</small><?php endif; ?></div>
+        <?php endforeach; ?>
+      </div><div class="responsive-photo-actions"><button class="button" type="submit">Save these 3 views</button><button class="cms-item-remove" type="submit" name="reset_to_files" value="1" formnovalidate>Reset to extracted images</button></div></form></details>
+    <?php endforeach; ?>
+    </div>
+  </section>
   <?php if (in_array($page['slug'], ['blogs','gallery'], true)): ?>
   <section class="cms-card"><h2><?= $page['slug'] === 'blogs' ? 'Blog posts' : 'Gallery items' ?></h2><p class="cms-note">Add a new item and it will appear on the public page.</p>
     <form class="cms-upload" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="add_content_item"><input type="hidden" name="section" value="<?= h($page['slug']) ?>"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><label>Title<input name="title" maxlength="300" required></label><label>Card description<textarea name="description" maxlength="10000" required></textarea></label>

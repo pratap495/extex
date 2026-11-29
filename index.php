@@ -16,7 +16,11 @@ try {
         exit('Page not found.');
     }
     header('Content-Type: text/html; charset=utf-8');
-    echo cms_render_html((string)$page['document_html'], $page, cms_pages($pdo), cms_site_settings($pdo), cms_social_links($pdo));
+    $html = cms_render_html((string)$page['document_html'], $page, cms_pages($pdo), cms_site_settings($pdo), cms_social_links($pdo), $pdo);
+    $oldAboutImage = '<img class="about-main" src="assets/why-team.webp" alt="Manufacturing engineers reviewing an aluminium profile" loading="lazy">';
+    $responsiveAboutImage = '<picture class="about-main"><source media="(max-width: 600px)" srcset="assets/about-home-mobile.jpg"><source media="(max-width: 1024px)" srcset="assets/about-home-tablet.jpg"><img src="assets/about-home-desktop.jpg" alt="Extek Profiles team member inspecting aluminium profiles in the manufacturing facility" loading="lazy"></picture>';
+    $html = str_replace($oldAboutImage, $responsiveAboutImage, $html);
+    echo $html;
 } catch (Throwable $exception) {
     error_log('CMS homepage failed: ' . $exception->getMessage());
     http_response_code(503);
