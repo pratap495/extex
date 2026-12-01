@@ -2,6 +2,12 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 const siteHeader = document.querySelector('.site-header');
+const headerContact = document.querySelector('.nav-shell > .nav-cta');
+if (navigation && headerContact) {
+  const mobileContact = headerContact.cloneNode(true);
+  mobileContact.classList.add('mobile-nav-contact');
+  navigation.appendChild(mobileContact);
+}
 function updateHeader() { siteHeader.classList.toggle('scrolled', window.scrollY > 80); }
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();

@@ -39,8 +39,12 @@ const pageBanners = {index:'01',about:'02',products:'03',capabilities:'04','part
 for (const page of pages) {
   const output = path.join('dist', page);
   let html = fs.readFileSync(output, 'utf8');
-  html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=20261129-2');
+  html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=20261201-34');
+  html = html.replace(/assets\/homepage\.js(?:\?v=[^"']*)?/g, 'assets/homepage.js?v=20261201-1');
+  html = html.replace(/(>[^<]*?) \?(?=<\/a>)/g, '$1 &#8599;').replace(/(<span\b[^>]*>)\?(<\/span>)/g, '$1&#8599;$2');
   const slug = path.basename(page, '.html');
+  if (['partners-procurement', 'sales-marketing'].includes(slug)) html = html.replace('<body', '<body data-partners-page="true"');
+  if (productPhotoNumbers[slug]) html = html.replace('<body', '<body data-product-detail="true"');
   const banner = pageBanners[slug] || (productPhotoNumbers[slug] ? '03' : '');
   if (banner) html = replaceClassImage(html, slug === 'index' ? 'hero-image' : 'about-hero-image', 'banners', banner);
   html = html.replace(/(<a class="logo"[^>]*>)(<img\b[^>]*>)(<\/a>)/i, (match, open, image, close) => open + responsiveImage(image, 'logos', 'logo') + close);
@@ -65,7 +69,9 @@ for (const page of pages) {
   }
   if (slug === 'about') html = replaceClassImage(html, 'company-main-image', 'company', 'about-us');
   if (slug === 'partners-procurement') html = replaceClassImage(html, 'business-image', 'partners', 'partners-procurement');
+  if (slug === 'partners-procurement') html = html.replace(/(<div class="reveal">)([\s\S]*?)(<picture\b[^>]*>[\s\S]*?<img\b[^>]*class="business-image"[^>]*>[\s\S]*?<\/picture>)/, '$1$3$2');
   if (slug === 'sales-marketing') html = replaceClassImage(html, 'business-image', 'sales', 'sales-marketing');
+  if (slug === 'sales-marketing') html = html.replace(/(<div class="reveal">)([\s\S]*?)(<picture\b[^>]*>[\s\S]*?<img\b[^>]*class="business-image"[^>]*>[\s\S]*?<\/picture>)/, '$1$3$2');
   fs.writeFileSync(output, html);
 }
 // Keep a clean, dedicated About route as well as the direct about.html file.

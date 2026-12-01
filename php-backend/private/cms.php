@@ -82,10 +82,33 @@ function cms_replace_photo(DOMDocument $dom, DOMXPath $xpath, string $query, str
 {
     $photos = cms_site_photo($area, $key, $pdo, $slotName);
     if (!$photos) return;
-    foreach ($xpath->query($query) as $image) {
-        if (!$image instanceof DOMElement || !$image->parentNode) continue;
+    $replaced = [];
+    foreach ($xpath->query($query) as $candidate) {
+        if (!$candidate instanceof DOMElement) continue;
+
+        // Pages stored by older CMS versions can already contain a responsive
+        // picture. Always rebuild its outer wrapper instead of nesting another
+        // picture inside it, which can leave stale source URLs active on mobile.
+        $image = strtolower($candidate->tagName) === 'img' ? $candidate : null;
+        if (!$image) {
+            foreach ($candidate->getElementsByTagName('img') as $nestedImage) {
+                $image = $nestedImage;
+                break;
+            }
+        }
+        if (!$image instanceof DOMElement) continue;
+
+        $target = $image;
+        for ($parent = $target->parentNode; $parent instanceof DOMElement && strtolower($parent->tagName) === 'picture'; $parent = $parent->parentNode) {
+            $target = $parent;
+        }
+        $targetId = spl_object_id($target);
+        if (isset($replaced[$targetId]) || !$target->parentNode) continue;
+        $replaced[$targetId] = true;
+
         $picture = $dom->createElement('picture');
-        $picture->setAttribute('class', trim($image->getAttribute('class') . ' responsive-photo'));
+        $className = $candidate->getAttribute('class') ?: $image->getAttribute('class');
+        $picture->setAttribute('class', trim($className . ' responsive-photo'));
         foreach ([['mobile', '(max-width: 600px)'], ['tablet', '(max-width: 1024px)']] as [$device, $media]) {
             $source = $dom->createElement('source');
             $source->setAttribute('media', $media);
@@ -94,7 +117,7 @@ function cms_replace_photo(DOMDocument $dom, DOMXPath $xpath, string $query, str
         }
         $image->setAttribute('src', $photos['desktop']);
         $picture->appendChild($image->cloneNode(true));
-        $image->parentNode->replaceChild($picture, $image);
+        $target->parentNode->replaceChild($picture, $target);
     }
 }
 
@@ -208,11 +231,31 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
     $dom = new DOMDocument('1.0', 'UTF-8');
     @$dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
     $xpath = new DOMXPath($dom);
+
+    // Older saved documents may contain responsive pictures generated more than
+    // once. Reduce them to their image before assigning the current page's
+    // responsive sources, so an obsolete source cannot be selected by a browser.
+    foreach ($xpath->query('//picture[contains(concat(" ",normalize-space(@class)," ")," responsive-photo ")]') as $picture) {
+        if (!$picture instanceof DOMElement || !$picture->parentNode) continue;
+        $image = null;
+        foreach ($picture->getElementsByTagName('img') as $nestedImage) {
+            $image = $nestedImage;
+            break;
+        }
+        if (!$image instanceof DOMElement) continue;
+        $cleanImage = $image->cloneNode(true);
+        if (!$cleanImage instanceof DOMElement) continue;
+        $picture->parentNode->replaceChild($cleanImage, $picture);
+    }
+    $xpath = new DOMXPath($dom);
     $head = $dom->getElementsByTagName('head')->item(0);
     $body = $dom->getElementsByTagName('body')->item(0);
     if ($head) {
+        foreach ($xpath->query('//script[contains(@src,"homepage.js")]') as $script) {
+            $script->setAttribute('src', app_url('/assets/homepage.js?v=20261201-1'));
+        }
         foreach ($xpath->query('//link[contains(@href,"styles.css")]') as $stylesheet) {
-            $stylesheet->setAttribute('href', app_url('/styles.css?v=20261129-2'));
+            $stylesheet->setAttribute('href', app_url('/styles.css?v=20261201-34'));
         }
         if (!$xpath->query('//link[contains(concat(" ",normalize-space(@rel)," ")," icon ")]')->length) {
             $icon = $dom->createElement('link');
@@ -266,12 +309,28 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
         }
     }
     if ($body) {
+        foreach ($xpath->query('//a | //button') as $iconLink) {
+            foreach ($iconLink->childNodes as $child) {
+                if ($child instanceof DOMText && preg_match('/\s\?\s*$/u', $child->nodeValue ?? '')) {
+                    $child->nodeValue = preg_replace('/\s\?\s*$/u', ' ↗', $child->nodeValue ?? '');
+                } elseif ($child instanceof DOMElement && strtolower($child->tagName) === 'span' && trim($child->textContent) === '?') {
+                    $child->textContent = '↗';
+                }
+            }
+        }
         $slug = (string)($settings['slug'] ?? '');
+        if (in_array($slug, ['partners-procurement', 'sales-marketing'], true)) $body->setAttribute('data-partners-page', 'true');
+        if ($slug === 'products') {
+            foreach ($xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," company-contact ")]') as $contactSection) {
+                $contactSection->parentNode?->removeChild($contactSection);
+            }
+        }
         $productPhotos = [
             'profiles'=>'1', 'pipes'=>'2', 'tubes'=>'3', 'rods'=>'4', 'plates'=>'5', 'railing'=>'6',
             'motors'=>'7', 'floor-strips'=>'8', 'office-partition'=>'9', 'extrusions'=>'10',
             'industrial'=>'11', 'solar-sections'=>'12',
         ];
+        if (isset($productPhotos[$slug])) $body->setAttribute('data-product-detail', 'true');
         $bannerSlug = match ($slug) {
             'home' => '01', 'about' => '02', 'products' => '03', 'capabilities' => '04',
             'partners-procurement' => '05', 'sales-marketing' => '06', 'gallery' => '07',
@@ -288,6 +347,15 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
         cms_replace_photo($dom, $xpath, '//*[contains(concat(" ",normalize-space(@class)," ")," footer-contact ")]//a[1]//img', 'logos', 'logo', $pdo, 'site-logo');
 
         if ($slug === 'home') {
+            foreach ($xpath->query('//*[@id="quality-assurance"]//a[contains(translate(normalize-space(.),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"explore quality assurance")]') as $qualityLink) {
+                $qualityLink->parentNode?->removeChild($qualityLink);
+            }
+            foreach ($xpath->query('//*[@id="products"]//*[contains(concat(" ",normalize-space(@class)," ")," product-card ")]//a[contains(translate(normalize-space(.),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"explore product")]') as $productLink) {
+                $productLink->textContent = 'Explore Product';
+            }
+            foreach ($xpath->query('//*[@id="products"]//p[contains(concat(" ",normalize-space(@class)," ")," section-summary ")][.//a[contains(translate(normalize-space(.),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"view the complete product range")]]') as $summary) {
+                $summary->parentNode?->removeChild($summary);
+            }
             cms_replace_photo($dom, $xpath, '//*[@id="about"]//*[contains(concat(" ",normalize-space(@class)," ")," about-main ")]', 'home', 'about-us', $pdo, 'home-about');
             foreach (['1'=>'1-discuss-your-requirements', '2'=>'2-explore-design-materials', '3'=>'3-manufacturing-fabrication'] as $position => $key) {
                 cms_replace_photo($dom, $xpath, '(//*[@id="process"]//*[contains(concat(" ",normalize-space(@class)," ")," process-card ")][' . $position . ']//img)', 'home-process', $key, $pdo, 'home-process-' . $position);
@@ -308,6 +376,9 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
             }
         }
         if ($slug === 'capabilities') {
+            foreach ($xpath->query('//section[contains(concat(" ",normalize-space(@class)," ")," company-contact ")]') as $contactSection) {
+                $contactSection->parentNode?->removeChild($contactSection);
+            }
             foreach (['cutting'=>'1', 'fabrication'=>'2', 'profile-design'=>'3', 'extrusion'=>'4', 'custom-manufacturing'=>'5'] as $id => $key) {
                 cms_replace_photo($dom, $xpath, '//*[@id="' . $id . '"]//img', 'capabilities', $key, $pdo, 'capability-' . $key);
             }
@@ -317,9 +388,13 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
         }
         if ($slug === 'partners-procurement') {
             cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]', 'partners', 'partners-procurement', $pdo, 'partners-main');
+            $partnersImage = $xpath->query('//*[contains(concat(" ",normalize-space(@class)," ")," business-form-layout ")]//picture[.//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]] | //*[contains(concat(" ",normalize-space(@class)," ")," business-form-layout ")]//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")][not(parent::picture)]')->item(0);
+            if ($partnersImage && $partnersImage->parentNode) $partnersImage->parentNode->insertBefore($partnersImage, $partnersImage->parentNode->firstChild);
         }
         if ($slug === 'sales-marketing') {
             cms_replace_photo($dom, $xpath, '//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]', 'sales', 'sales-marketing', $pdo, 'sales-main');
+            $salesImage = $xpath->query('//*[contains(concat(" ",normalize-space(@class)," ")," business-form-layout ")]//picture[.//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")]] | //*[contains(concat(" ",normalize-space(@class)," ")," business-form-layout ")]//img[contains(concat(" ",normalize-space(@class)," ")," business-image ")][not(parent::picture)]')->item(0);
+            if ($salesImage && $salesImage->parentNode) $salesImage->parentNode->insertBefore($salesImage, $salesImage->parentNode->firstChild);
         }
 
         $homeProductImages = [
