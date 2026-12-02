@@ -1,20 +1,16 @@
 // Browser entrypoint: loaded with defer by index.html, never as a server handler.
 const heroVideo = document.querySelector('.hero-video');
 if (heroVideo) {
-  const mobileVideoQuery = matchMedia('(max-width: 760px)');
-  const tabletVideoQuery = matchMedia('(max-width: 1024px)');
-  const updateHeroVideo = () => {
-    const source = mobileVideoQuery.matches ? heroVideo.dataset.mobile
-      : tabletVideoQuery.matches ? heroVideo.dataset.tablet : heroVideo.dataset.desktop;
-    if (heroVideo.getAttribute('src') === source) return;
-    heroVideo.muted = true;
-    heroVideo.src = source;
-    heroVideo.load();
-    heroVideo.play().catch(() => { /* Browsers may restrict autoplay. */ });
-  };
-  mobileVideoQuery.addEventListener('change', updateHeroVideo);
-  tabletVideoQuery.addEventListener('change', updateHeroVideo);
-  updateHeroVideo();
+  // Native sources start downloading during HTML parsing, before this script runs.
+  heroVideo.muted = true;
+  const playHero = () => heroVideo.play().catch(() => {
+    // Keep the poster visible when the browser blocks autoplay.
+  });
+  heroVideo.addEventListener('canplay', playHero, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && heroVideo.paused) playHero();
+  });
+  playHero();
 }
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');

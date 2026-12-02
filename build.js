@@ -40,7 +40,7 @@ for (const page of pages) {
   const output = path.join('dist', page);
   let html = fs.readFileSync(output, 'utf8');
   html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=20261201-34');
-  html = html.replace(/assets\/homepage\.js(?:\?v=[^"']*)?/g, 'assets/homepage.js?v=20261201-1');
+  html = html.replace(/assets\/homepage\.js(?:\?v=[^"']*)?/g, 'assets/homepage.js?v=20261202-1');
   html = html.replace(/(>[^<]*?) \?(?=<\/a>)/g, '$1 &#8599;').replace(/(<span\b[^>]*>)\?(<\/span>)/g, '$1&#8599;$2');
   const slug = path.basename(page, '.html');
   if (['partners-procurement', 'sales-marketing'].includes(slug)) html = html.replace('<body', '<body data-partners-page="true"');
