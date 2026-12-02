@@ -1,4 +1,21 @@
 // Browser entrypoint: loaded with defer by index.html, never as a server handler.
+const heroVideo = document.querySelector('.hero-video');
+if (heroVideo) {
+  const mobileVideoQuery = matchMedia('(max-width: 760px)');
+  const tabletVideoQuery = matchMedia('(max-width: 1024px)');
+  const updateHeroVideo = () => {
+    const source = mobileVideoQuery.matches ? heroVideo.dataset.mobile
+      : tabletVideoQuery.matches ? heroVideo.dataset.tablet : heroVideo.dataset.desktop;
+    if (heroVideo.getAttribute('src') === source) return;
+    heroVideo.muted = true;
+    heroVideo.src = source;
+    heroVideo.load();
+    heroVideo.play().catch(() => { /* Browsers may restrict autoplay. */ });
+  };
+  mobileVideoQuery.addEventListener('change', updateHeroVideo);
+  tabletVideoQuery.addEventListener('change', updateHeroVideo);
+  updateHeroVideo();
+}
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 const siteHeader = document.querySelector('.site-header');

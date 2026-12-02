@@ -20,6 +20,10 @@ try {
     $oldAboutImage = '<img class="about-main" src="assets/why-team.webp" alt="Manufacturing engineers reviewing an aluminium profile" loading="lazy">';
     $responsiveAboutImage = '<picture class="about-main"><source media="(max-width: 600px)" srcset="assets/about-home-mobile.jpg"><source media="(max-width: 1024px)" srcset="assets/about-home-tablet.jpg"><img src="assets/about-home-desktop.jpg" alt="Extek Profiles team member inspecting aluminium profiles in the manufacturing facility" loading="lazy"></picture>';
     $html = str_replace($oldAboutImage, $responsiveAboutImage, $html);
+    $heroVideo = '<video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" data-desktop="assets/hero-videos/desktop.mp4" data-tablet="assets/hero-videos/tablet.mp4" data-mobile="assets/hero-videos/mobile.mp4"></video>';
+    $html = preg_replace('/<img\b[^>]*class="hero-image"[^>]*>/i', $heroVideo, $html);
+    $html = preg_replace('/<div\b[^>]*class="hero-actions"[^>]*>.*?<\/div>/is', '', $html);
+    $html = preg_replace('/<a\b[^>]*class="back-top"[^>]*>.*?<\/a>/is', '', $html);
     echo $html;
 } catch (Throwable $exception) {
     error_log('CMS homepage failed: ' . $exception->getMessage());
