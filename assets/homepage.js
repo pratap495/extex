@@ -1,7 +1,27 @@
 // Browser entrypoint: loaded with defer by index.html, never as a server handler.
 const heroVideo = document.querySelector('.hero-video');
 if (heroVideo) {
-  // Native sources start downloading during HTML parsing, before this script runs.
+  const heroVideoSources = {
+    mobile: 'assets/hero-videos/mobile.mp4?v=20261203-1',
+    tablet: 'assets/hero-videos/tablet.mp4?v=20261203-1',
+    desktop: 'assets/hero-videos/desktop.mp4?v=20261203-1'
+  };
+  const heroVideoSource = heroVideo.querySelector('source');
+  const updateHeroVideoSource = () => {
+    const selectedSource = matchMedia('(max-width: 760px)').matches
+      ? heroVideoSources.mobile
+      : matchMedia('(max-width: 1024px)').matches
+        ? heroVideoSources.tablet
+        : heroVideoSources.desktop;
+    if (!heroVideoSource || heroVideoSource.getAttribute('src') === selectedSource) return;
+    heroVideoSource.setAttribute('src', selectedSource);
+    heroVideoSource.removeAttribute('media');
+    heroVideo.load();
+  };
+  updateHeroVideoSource();
+  window.addEventListener('resize', updateHeroVideoSource, { passive: true });
+  window.addEventListener('orientationchange', updateHeroVideoSource, { passive: true });
+  // Set the source before playback so mobile browsers use the correct clip.
   heroVideo.muted = true;
   const playHero = () => heroVideo.play().catch(() => {
     // Keep the poster visible when the browser blocks autoplay.

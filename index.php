@@ -20,13 +20,13 @@ try {
     $oldAboutImage = '<img class="about-main" src="assets/why-team.webp" alt="Manufacturing engineers reviewing an aluminium profile" loading="lazy">';
     $responsiveAboutImage = '<picture class="about-main"><source media="(max-width: 600px)" srcset="assets/about-home-mobile.jpg"><source media="(max-width: 1024px)" srcset="assets/about-home-tablet.jpg"><img src="assets/about-home-desktop.jpg" alt="Extek Profiles team member inspecting aluminium profiles in the manufacturing facility" loading="lazy"></picture>';
     $html = str_replace($oldAboutImage, $responsiveAboutImage, $html);
-    $heroVideo = '<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/home-banner_1835.webp" aria-hidden="true"><source src="assets/hero-videos/mobile.mp4?v=20261202-1" media="(max-width: 760px)" type="video/mp4"><source src="assets/hero-videos/tablet.mp4?v=20261202-1" media="(max-width: 1024px)" type="video/mp4"><source src="assets/hero-videos/desktop.mp4?v=20261202-1" type="video/mp4"></video>';
+    $heroVideo = '<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/home-banner_1835.webp" aria-hidden="true"><source src="assets/hero-videos/mobile.mp4?v=20261203-1" type="video/mp4"></video>';
     $html = preg_replace('/<video\b[^>]*class="hero-video"[^>]*>.*?<\/video>/is', $heroVideo, $html);
     $html = preg_replace('/<img\b[^>]*class="hero-image"[^>]*>/i', $heroVideo, $html);
     $html = preg_replace('/<div\b[^>]*class="hero-actions"[^>]*>.*?<\/div>/is', '', $html);
     $html = preg_replace('/<a\b[^>]*class="back-top"[^>]*>.*?<\/a>/is', '', $html);
     // CMS documents can retain an older script URL after deployment.
-    $html = preg_replace('~assets/homepage\.js(?:\?v=[^"\']*)?~', 'assets/homepage.js?v=20261202-1', $html);
+    $html = preg_replace('~assets/homepage\.js(?:\?v=[^"\']*)?~', 'assets/homepage.js?v=20261203-1', $html);
     echo $html;
 } catch (Throwable $exception) {
     error_log('CMS homepage failed: ' . $exception->getMessage());
