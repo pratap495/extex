@@ -2,13 +2,20 @@
 const heroVideo = document.querySelector('.hero-video');
 if (heroVideo) {
   const heroVideoSources = {
-    mobile: 'assets/hero-videos/mobile.mp4?v=20261203-1',
-    tablet: 'assets/hero-videos/tablet.mp4?v=20261203-1',
-    desktop: 'assets/hero-videos/desktop.mp4?v=20261203-1'
+    mobile: 'assets/hero-videos/mobile.mp4?v=20261203-9',
+    tablet: 'assets/hero-videos/tablet.mp4?v=20261203-9',
+    desktop: 'assets/hero-videos/desktop.mp4?v=20261203-9'
   };
   const heroVideoSource = heroVideo.querySelector('source');
+  const isPhoneScreen = () => {
+    // Select the phone artwork from the CSS viewport so physical phones and
+    // device emulation use the same breakpoint and cannot disagree by UA.
+    return window.matchMedia('(max-width: 760px)').matches;
+  };
   const updateHeroVideoSource = () => {
-    const selectedSource = matchMedia('(max-width: 760px)').matches
+    const phoneScreen = isPhoneScreen();
+    document.documentElement.classList.toggle('phone-screen', phoneScreen);
+    const selectedSource = phoneScreen
       ? heroVideoSources.mobile
       : matchMedia('(max-width: 1024px)').matches
         ? heroVideoSources.tablet

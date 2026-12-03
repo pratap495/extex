@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $imageCheck->execute(['key'=>$imageKey]);
                 $imageExists = (bool)$imageCheck->fetchColumn();
             }
-            if (!in_array($section, ['blogs', 'gallery'], true) || $title === '' || strlen($description) > 10000 || !$imageExists || ($section === 'blogs' && ($pageSlug !== 'blogs' || $articleSlug === '' || $articleBody === '' || strlen($articleBody) > 100000)) || ($section === 'gallery' && $pageSlug !== 'gallery')) {
+            if (!in_array($section, ['blogs', 'gallery'], true) || ($section === 'blogs' && ($title === '' || strlen($description) > 10000)) || !$imageExists || ($section === 'blogs' && ($pageSlug !== 'blogs' || $articleSlug === '' || $articleBody === '' || strlen($articleBody) > 100000)) || ($section === 'gallery' && ($pageSlug !== 'gallery' || $imageKey === ''))) {
                 $error = 'Choose a title and valid content for this page.';
             } else {
                 if ($section === 'blogs') {
@@ -58,6 +58,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($exists->fetchColumn()) { $error = 'That article URL is already in use. Choose a different slug.'; }
                 }
                 if ($error === '') {
+                if ($section === 'gallery') {
+                    $title = $imageKey;
+                    $description = '';
+                }
                 $insert = $pdo->prepare('INSERT INTO cms_content_items (section,title,description,image_key,alt_text,sort_order,article_slug,article_body) VALUES (:section,:title,:description,:image_key,:alt_text,:sort_order,:article_slug,:article_body)');
                 $insert->execute(['section'=>$section,'title'=>$title,'description'=>$description,'image_key'=>$imageKey,'alt_text'=>$alt,'sort_order'=>(int)$pdo->query("SELECT COALESCE(MAX(sort_order),0)+1 FROM cms_content_items WHERE section=" . $pdo->quote($section))->fetchColumn(),'article_slug'=>$section === 'blogs' ? $articleSlug : '', 'article_body'=>$section === 'blogs' ? $articleBody : '']);
                 header('Location: ' . app_url('/admin?page=' . $section . '&item_added=1'), true, 303); exit;
@@ -72,7 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $alt = mb_substr(trim((string)($_POST['alt_text'] ?? '')), 0, 255);
             $articleSlug = trim((string)preg_replace('/[^a-z0-9-]+/', '-', strtolower((string)($_POST['article_slug'] ?? ''))), '-');
             $articleBody = trim((string)($_POST['article_body'] ?? ''));
-            if (in_array($section, ['blogs','gallery'], true) && $pageSlug === $section && $title !== '') {
+            if (in_array($section, ['blogs','gallery'], true) && $pageSlug === $section && ($section === 'gallery' ? $imageKey !== '' : $title !== '')) {
+                if ($section === 'gallery') { $title = $imageKey; $description = ''; }
                 $update = $pdo->prepare('UPDATE cms_content_items SET title=:title,description=:description,image_key=:image_key,alt_text=:alt_text,article_slug=:article_slug,article_body=:article_body WHERE id=:id AND section=:section');
                 $update->execute(['title'=>$title,'description'=>$description,'image_key'=>$imageKey,'alt_text'=>$alt,'article_slug'=>$section==='blogs'?$articleSlug:'','article_body'=>$section==='blogs'?$articleBody:'','id'=>$id,'section'=>$section]);
                 header('Location: ' . app_url('/admin?page=' . $section . '&item_updated=1'), true, 303); exit;
@@ -81,8 +86,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'delete_content_item') {
             $section = (string)($_POST['section'] ?? '');
             if (in_array($section, ['blogs','gallery'], true) && $pageSlug === $section) {
-                $delete = $pdo->prepare('DELETE FROM cms_content_items WHERE id=:id AND section=:section');
-                $delete->execute(['id'=>(int)($_POST['id'] ?? 0),'section'=>$section]);
+                $pdo->beginTransaction();
+                try {
+                    $delete = $pdo->prepare('DELETE FROM cms_content_items WHERE id=:id AND section=:section');
+                    $delete->execute(['id'=>(int)($_POST['id'] ?? 0),'section'=>$section]);
+                    if ($section === 'gallery') {
+                        $remaining = $pdo->query("SELECT id FROM cms_content_items WHERE section='gallery' ORDER BY sort_order,id")->fetchAll(PDO::FETCH_COLUMN);
+                        $reorder = $pdo->prepare('UPDATE cms_content_items SET sort_order=:sort_order WHERE id=:id AND section="gallery"');
+                        foreach ($remaining as $position => $remainingId) $reorder->execute(['sort_order'=>$position + 1,'id'=>(int)$remainingId]);
+                    }
+                    $pdo->commit();
+                } catch (Throwable $exception) {
+                    if ($pdo->inTransaction()) $pdo->rollBack();
+                    throw $exception;
+                }
                 header('Location: ' . app_url('/admin?page=' . $section . '&item_deleted=1'), true, 303); exit;
             }
         } elseif ($action === 'save_homepage') {
@@ -159,14 +176,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ];
                     $update = $pdo->prepare('UPDATE cms_pages SET document_html = :html, page_name = :page_name, banner_title = :banner_title, banner_image_key = :banner_image_key, banner_image_alt = :banner_image_alt, meta_title = :meta_title, meta_description = :meta_description, meta_keywords = :meta_keywords, meta_tags = :meta_tags, canonical_url = :canonical_url, banner_heading_tag = :banner_heading_tag, service_list_heading_tag = :service_list_heading_tag, sort_order = :sort_order, template_name = :template_name, is_active = :is_active, show_in_nav = :show_in_nav, backlinks = :backlinks WHERE slug = :slug');
                     try {
+                        if ($slug === 'gallery') {
+                            $galleryJson = (string)($_POST['gallery_items_json'] ?? '[]');
+                            $galleryItems = json_decode($galleryJson, true, 512, JSON_THROW_ON_ERROR);
+                            if (!is_array($galleryItems) || count($galleryItems) > 500) throw new RuntimeException('Invalid gallery order.');
+                            $pdo->beginTransaction();
+                            $existingGallery = $pdo->query("SELECT id FROM cms_content_items WHERE section='gallery'")->fetchAll(PDO::FETCH_COLUMN);
+                            $keepIds = [];
+                            $checkMedia = $pdo->prepare('SELECT 1 FROM cms_media WHERE media_key=:key');
+                            $updateGallery = $pdo->prepare('UPDATE cms_content_items SET title=:title,description="",image_key=:key,alt_text=:alt,sort_order=:position WHERE id=:id AND section="gallery"');
+                            $insertGallery = $pdo->prepare('INSERT INTO cms_content_items (section,title,description,image_key,alt_text,sort_order,article_slug,article_body) VALUES ("gallery",:title,"",:key,:alt,:position,"","")');
+                            foreach ($galleryItems as $position => $galleryItem) {
+                                if (!is_array($galleryItem)) throw new RuntimeException('Invalid gallery item.');
+                                $key = trim((string)($galleryItem['key'] ?? ''));
+                                $alt = mb_substr(trim((string)($galleryItem['alt'] ?? '')), 0, 255);
+                                if (preg_match('/^upload:(\d+)$/', $key, $uploadMatch)) {
+                                    $index = (int)$uploadMatch[1];
+                                    $uploads = $_FILES['gallery_uploads'] ?? [];
+                                    $uploadErrorCode = (int)($uploads['error'][$index] ?? UPLOAD_ERR_NO_FILE);
+                                    $tmpName = (string)($uploads['tmp_name'][$index] ?? '');
+                                    $uploadSize = (int)($uploads['size'][$index] ?? 0);
+                                    if ($uploadErrorCode !== UPLOAD_ERR_OK || $uploadSize > 8 * 1024 * 1024 || !is_uploaded_file($tmpName)) throw new RuntimeException('Choose valid gallery images smaller than 8 MB.');
+                                    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmpName);
+                                    $dimensions = @getimagesize($tmpName);
+                                    $extensions = ['image/webp'=>'webp','image/png'=>'png','image/jpeg'=>'jpg','image/gif'=>'gif'];
+                                    if (!isset($extensions[$mime]) || $dimensions === false) throw new RuntimeException('Use valid WEBP, PNG, JPEG, or GIF gallery images.');
+                                    $original = basename((string)($uploads['name'][$index] ?? 'gallery-image'));
+                                    $safeBase = trim(strtolower((string)preg_replace('/[^a-zA-Z0-9]+/', '-', pathinfo($original, PATHINFO_FILENAME))), '-');
+                                    $key = ($safeBase !== '' ? $safeBase : 'gallery-image') . '-' . bin2hex(random_bytes(4)) . '.' . $extensions[$mime];
+                                    $addMedia = $pdo->prepare('INSERT INTO cms_media (media_key,file_name,mime_type,alt_text,data) VALUES (:key,:name,:mime,:alt,:data)');
+                                    $addMedia->bindValue(':key',$key);
+                                    $addMedia->bindValue(':name',$original);
+                                    $addMedia->bindValue(':mime',$mime);
+                                    $addMedia->bindValue(':alt',$alt);
+                                    $addMedia->bindValue(':data',file_get_contents($tmpName),PDO::PARAM_LOB);
+                                    $addMedia->execute();
+                                }
+                                $id = (int)($galleryItem['id'] ?? 0);
+                                $checkMedia->execute(['key'=>$key]);
+                                if ($key === '' || !$checkMedia->fetchColumn()) throw new RuntimeException('Choose images from the image library.');
+                                if ($id > 0 && in_array($id, array_map('intval', $existingGallery), true)) {
+                                    $updateGallery->execute(['title'=>$key,'key'=>$key,'alt'=>$alt,'position'=>$position + 1,'id'=>$id]);
+                                    $keepIds[] = $id;
+                                } else {
+                                    $insertGallery->execute(['title'=>$key,'key'=>$key,'alt'=>$alt,'position'=>$position + 1]);
+                                    $keepIds[] = (int)$pdo->lastInsertId();
+                                }
+                            }
+                            $removeGallery = $pdo->prepare('DELETE FROM cms_content_items WHERE id=:id AND section="gallery"');
+                            foreach (array_map('intval', $existingGallery) as $existingId) if (!in_array($existingId, $keepIds, true)) $removeGallery->execute(['id'=>$existingId]);
+                        }
                         $update->execute($fields + ['html' => $html, 'slug' => $slug]);
                         cms_sync_navigation($pdo, $html);
                         if ($update->rowCount() === 0 && !cms_page($pdo, $slug)) {
                             throw new RuntimeException('The page could not be found while saving.');
                         }
+                        if ($slug === 'gallery' && $pdo->inTransaction()) $pdo->commit();
                         header('Location: ' . app_url('/admin?page=' . rawurlencode($slug) . '&saved=1'), true, 303);
                         exit;
                     } catch (Throwable $exception) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
                         error_log('CMS page save failed for slug ' . $slug . ': ' . $exception->getMessage());
                         $error = 'The page could not be saved. Check the database connection and server logs, then try again.';
                     }
@@ -273,6 +342,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
             }
+        } elseif ($action === 'delete_media') {
+            $mediaKey = trim((string)($_POST['media_key'] ?? ''));
+            $check = $pdo->prepare('SELECT 1 FROM cms_media WHERE media_key=:key');
+            $check->execute(['key'=>$mediaKey]);
+            if ($mediaKey === '' || !$check->fetchColumn()) {
+                $error = 'Choose an image in the library.';
+            } else {
+                try {
+                    $pdo->beginTransaction();
+                    $galleryDelete = $pdo->prepare('DELETE FROM cms_content_items WHERE section="gallery" AND image_key=:key');
+                    $galleryDelete->execute(['key'=>$mediaKey]);
+                    if ($galleryDelete->rowCount() > 0) {
+                        $remainingGallery = $pdo->query("SELECT id FROM cms_content_items WHERE section='gallery' ORDER BY sort_order,id")->fetchAll(PDO::FETCH_COLUMN);
+                        $reorderGallery = $pdo->prepare('UPDATE cms_content_items SET sort_order=:position WHERE id=:id AND section="gallery"');
+                        foreach ($remainingGallery as $position => $galleryId) $reorderGallery->execute(['position'=>$position + 1,'id'=>(int)$galleryId]);
+                    }
+                    $clearContent = $pdo->prepare('UPDATE cms_content_items SET image_key="",alt_text="" WHERE image_key=:key');
+                    $clearContent->execute(['key'=>$mediaKey]);
+                    $clearBanners = $pdo->prepare('UPDATE cms_pages SET banner_image_key="",banner_image_alt="" WHERE banner_image_key=:key');
+                    $clearBanners->execute(['key'=>$mediaKey]);
+                    $clearResponsive = $pdo->prepare('UPDATE cms_responsive_photos SET desktop_key=IF(desktop_key=:desktop_key,"",desktop_key),tablet_key=IF(tablet_key=:tablet_key,"",tablet_key),mobile_key=IF(mobile_key=:mobile_key,"",mobile_key) WHERE desktop_key=:where_desktop OR tablet_key=:where_tablet OR mobile_key=:where_mobile');
+                    $clearResponsive->execute(['desktop_key'=>$mediaKey,'tablet_key'=>$mediaKey,'mobile_key'=>$mediaKey,'where_desktop'=>$mediaKey,'where_tablet'=>$mediaKey,'where_mobile'=>$mediaKey]);
+                    $remove = $pdo->prepare('DELETE FROM cms_media WHERE media_key=:key');
+                    $remove->execute(['key'=>$mediaKey]);
+                    if ($remove->rowCount() !== 1) throw new RuntimeException('The image was not removed from the library.');
+                    $pdo->commit();
+                    header('Location: ' . app_url('/admin?page=' . rawurlencode($pageSlug) . '&media_deleted=1'), true, 303);
+                    exit;
+                } catch (Throwable $exception) {
+                    if ($pdo->inTransaction()) $pdo->rollBack();
+                    error_log('Image library delete failed: ' . $exception->getMessage());
+                    $error = 'The image could not be deleted. Please try again.';
+                }
+            }
+        } elseif ($action === 'update_media_alt') {
+            $mediaKey = trim((string)($_POST['media_key'] ?? ''));
+            $alt = mb_substr(trim((string)($_POST['alt_text'] ?? '')), 0, 255);
+            $saveAlt = $pdo->prepare('UPDATE cms_media SET alt_text=:alt WHERE media_key=:key');
+            $saveAlt->execute(['alt'=>$alt,'key'=>$mediaKey]);
+            if ($saveAlt->rowCount() > 0 || $mediaKey !== '') {
+                header('Location: ' . app_url('/admin?page=' . rawurlencode($pageSlug) . '&alt_saved=1'), true, 303);
+                exit;
+            }
+            $error = 'Choose an image to update.';
         }
     }
 }
@@ -294,7 +407,7 @@ $previewSettings = $page;
 $previewSettings['is_active'] = 1;
 $preview = cms_render_html((string)$page['document_html'], $previewSettings, $pages, $siteSettings, $socialLinks, $pdo);
 $token = csrf_token();
-$message = isset($_GET['saved']) ? 'Page saved.' : (isset($_GET['responsive_saved']) ? 'Responsive images saved to the database.' : (isset($_GET['uploaded']) ? 'Image stored in the database.' : (isset($_GET['item_added']) ? 'New item added.' : (isset($_GET['item_updated']) ? 'Item updated.' : (isset($_GET['item_deleted']) ? 'Item deleted.' : '')))));
+$message = isset($_GET['saved']) ? 'Page saved.' : (isset($_GET['responsive_saved']) ? 'Responsive images saved to the database.' : (isset($_GET['uploaded']) ? 'Image stored in the database.' : (isset($_GET['media_deleted']) ? 'Image deleted from the library.' : (isset($_GET['alt_saved']) ? 'Image alt text updated.' : (isset($_GET['item_added']) ? 'New item added.' : (isset($_GET['item_updated']) ? 'Item updated.' : (isset($_GET['item_deleted']) ? 'Item deleted.' : '')))))));
 $contentItems = in_array($page['slug'], ['blogs','gallery'], true) ? $pdo->prepare('SELECT * FROM cms_content_items WHERE section=:section ORDER BY sort_order,id') : null;
 if ($contentItems) { $contentItems->execute(['section'=>$page['slug']]); $contentItems=$contentItems->fetchAll(); } else $contentItems=[];
 $metaDoc = new DOMDocument();
@@ -346,6 +459,7 @@ libxml_use_internal_errors($previousLibxmlSetting);
   <style>
     .cms-image-editor{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:10px 0 16px}.cms-image-editor[hidden]{display:none!important}.cms-image-editor label{display:grid;gap:6px;font-weight:600}.cms-image-editor input{padding:10px;border:1px solid #d9e1d4;border-radius:7px;min-width:min(420px,80vw)}.cms-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cms-settings h3{grid-column:1/-1;margin:12px 0 0}.cms-settings label{display:grid;gap:6px;font-weight:600}.cms-settings input,.cms-settings select,.cms-settings textarea{width:100%;padding:10px;border:1px solid #d9e1d4;border-radius:7px;font:inherit}.cms-settings textarea{min-height:100px;resize:vertical}.cms-check{display:flex!important;align-items:center;gap:9px!important}.cms-check input{width:auto}.cms-wide{grid-column:1/-1}@media(max-width:700px){.cms-settings{grid-template-columns:1fr}.cms-wide,.cms-settings h3{grid-column:auto}}
     .cms-format-toolbar{display:flex;align-items:end;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid #e5e9e1;border-radius:10px;margin:12px 0}.cms-format-toolbar label{display:grid;gap:5px;font-weight:600}.cms-format-toolbar select,.cms-format-toolbar button{padding:8px 11px;border:1px solid #d9e1d4;border-radius:7px;background:#fff;cursor:pointer}.cms-format-toolbar button:hover{background:#f3f7ef}
+    .cms-gallery-add{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto;align-items:end;gap:14px;padding:18px;margin:18px 0 24px;border:1px solid #e1e8dc;border-radius:14px;background:#f8faf6}.cms-gallery-add label,.cms-gallery-item label,.cms-media-item label{display:grid;gap:7px;font-size:14px;font-weight:650;color:#344236}.cms-gallery-add input,.cms-gallery-add select,.cms-gallery-item input,.cms-media-item input{box-sizing:border-box;width:100%;min-width:0;padding:10px 12px;border:1px solid #d4ded0;border-radius:8px;background:#fff;font:inherit}.cms-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.cms-gallery-item{min-width:0;padding:14px;border:1px solid #e3e9df;border-radius:14px;background:#fff;box-shadow:0 5px 18px #20351b0a}.cms-gallery-item h3{margin:0 0 12px;font-size:15px}.cms-gallery-item>img{display:block;width:100%;height:190px;margin-bottom:14px;border-radius:9px;background:#f1f4ef;object-fit:cover}.cms-gallery-item form{margin:0}.cms-gallery-item .cms-gallery-edit{display:grid;gap:12px}.cms-gallery-item .cms-gallery-actions{display:flex;gap:9px;align-items:center;margin-top:12px}.cms-gallery-item .cms-gallery-actions form{flex:1}.cms-gallery-item .cms-gallery-actions button{width:100%}.cms-gallery-empty{padding:22px;border:1px dashed #cdd8c8;border-radius:12px;color:#667263;text-align:center}.cms-media-item{display:grid;align-content:start;gap:10px}.cms-media-item[draggable="true"]{cursor:grab}.cms-media-item[draggable="true"]:active{cursor:grabbing}.cms-media-item form{margin:0}.cms-media-item .button,.cms-media-item .cms-item-remove,.cms-media-item .cms-copy{width:100%;box-sizing:border-box;text-align:center}.cms-media-item .cms-copy{padding:9px 12px;border:1px solid #d9e1d4;border-radius:7px;background:#fff;cursor:pointer;font-weight:650}.cms-media-item .cms-copy:hover{background:#f3f7ef}@media(max-width:760px){.cms-gallery-add{grid-template-columns:1fr}.cms-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}@media(max-width:480px){.cms-gallery-grid{grid-template-columns:1fr}.cms-gallery-item>img{height:210px}}
     .cms-item-remove{border:1px solid #b42318!important;border-radius:7px;background:#fff!important;color:#b42318;padding:9px 12px;font-weight:700;cursor:pointer}.cms-item-remove:hover{background:#fff1f0!important}
     .cms-page{min-height:100vh;background:#f3f7ef;padding:34px 0 80px}.cms-wrap{width:min(1500px,calc(100% - 40px));margin:auto}.cms-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.cms-head p{margin-top:8px}.cms-actions{display:flex;gap:12px;align-items:center}.cms-card{background:#fff;border:1px solid #e5e9e1;border-radius:16px;padding:24px;margin-bottom:22px}.cms-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.cms-editor-frame{display:block;width:100%;height:70vh;border:1px solid #d9e1d4;border-radius:10px;background:white}.cms-notice{padding:12px 16px;border-radius:8px;background:#e5f2dc;margin-bottom:18px}.cms-error{background:#fde8e7;color:#842c26}.cms-upload{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.cms-upload label,.cms-page-fields label{display:grid;gap:6px;font-weight:600}.cms-upload input,.cms-page-fields input{padding:10px;border:1px solid #d9e1d4;border-radius:7px}.cms-page-fields{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:18px}.cms-page-fields[hidden]{display:none}.cms-page-fields input{width:100%}.cms-section-list{display:grid;gap:9px;margin-top:16px}.cms-section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e5e9e1;border-radius:10px;padding:12px 14px}.cms-section-row span{font-weight:600}.cms-section-row[aria-hidden="true"]{opacity:.55}.cms-section-row button{border:1px solid #d9e1d4;border-radius:7px;background:#fff;padding:7px 10px;cursor:pointer}.cms-section-actions{display:flex;gap:6px;flex-wrap:wrap}.cms-media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}.cms-media-item{border:1px solid #e5e9e1;border-radius:12px;padding:12px;min-width:0}.cms-media-item img{width:100%;height:130px;object-fit:cover;border-radius:8px;background:#f3f7ef}.cms-media-item strong{display:block;margin-top:8px;overflow-wrap:anywhere}.cms-media-item small{display:block;color:#757f8b;margin:4px 0 10px;overflow-wrap:anywhere}.cms-note{margin-top:12px;font-size:14px}.cms-help{max-width:950px}.cms-help li{margin:6px 0;color:#59666e}@media(max-width:700px){.cms-head,.cms-toolbar{align-items:flex-start;flex-direction:column}.cms-editor-frame{height:65vh;min-height:520px}.cms-section-row{align-items:flex-start;flex-direction:column}.cms-card{padding:16px}.cms-wrap{width:calc(100% - 24px)}.cms-page-fields{grid-template-columns:1fr}}
     .responsive-photo-manager{display:grid;gap:12px}.responsive-photo-slot{border:1px solid #d9e1d4;border-radius:10px;padding:12px 14px}.responsive-photo-slot summary{cursor:pointer;font-weight:700}.responsive-photo-slot summary span{margin-left:8px;color:#757f8b;font-size:13px;font-weight:500}.responsive-photo-slot form{margin-top:14px}.responsive-photo-variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.responsive-photo-variant{display:grid;align-content:start;gap:8px;min-width:0}.responsive-photo-variant h3{font-size:16px}.responsive-photo-variant img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f3f7ef}.responsive-photo-variant label{display:grid;gap:5px;font-size:13px;font-weight:600}.responsive-photo-variant input,.responsive-photo-variant select{width:100%;min-width:0;padding:8px;border:1px solid #d9e1d4;border-radius:7px}.responsive-photo-variant small{color:#757f8b;overflow-wrap:anywhere}.responsive-photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}@media(max-width:700px){.responsive-photo-variants{grid-template-columns:1fr}}
@@ -393,6 +507,7 @@ libxml_use_internal_errors($previousLibxmlSetting);
     <div id="cms-link-editor" class="cms-page-fields" hidden><label>Link text<input id="cms-link-text" maxlength="300"></label><label>Link destination<input id="cms-link-url" maxlength="500" placeholder="Page, website, email, or phone"></label><button class="button" id="cms-link-save" type="button">Update link</button></div>
     <div id="cms-image-editor" class="cms-image-editor" hidden><label>Image description<input id="cms-image-alt" maxlength="255" placeholder="Describe this image"></label><button class="button" id="cms-image-alt-save" type="button">Update description</button><button class="cms-item-remove" id="cms-image-remove" type="button">Remove image from page</button></div>
     <textarea id="homepage-content" name="document_html" hidden><?= h((string)$page['document_html']) ?></textarea>
+    <?php if ($page['slug'] === 'gallery'): ?><input id="gallery-items-json" type="hidden" name="gallery_items_json" value="[]"><input id="gallery-upload-files" type="file" name="gallery_uploads[]" accept="image/webp,image/png,image/jpeg,image/gif" multiple hidden><?php endif; ?>
     <button class="button" type="submit">Save page to database</button>
   </form>
   <section class="cms-card" aria-labelledby="responsive-images-title"><h2 id="responsive-images-title">Responsive page images</h2><p class="cms-note">The extracted desktop, tablet, and mobile images are shown as the current defaults. Uploading a replacement stores that version in the CMS database. Leave a device unchanged to keep its current image.</p>
@@ -406,28 +521,34 @@ libxml_use_internal_errors($previousLibxmlSetting);
     <?php endforeach; ?>
     </div>
   </section>
-  <?php if (in_array($page['slug'], ['blogs','gallery'], true)): ?>
-  <section class="cms-card"><h2><?= $page['slug'] === 'blogs' ? 'Blog posts' : 'Gallery items' ?></h2><p class="cms-note">Add a new item and it will appear on the public page.</p>
-    <form class="cms-upload" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="add_content_item"><input type="hidden" name="section" value="<?= h($page['slug']) ?>"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><label>Title<input name="title" maxlength="300" required></label><label>Card description<textarea name="description" maxlength="10000" required></textarea></label>
+  <?php if ($page['slug'] === 'blogs'): ?>
+  <section class="cms-card"><h2><?= $page['slug'] === 'blogs' ? 'Blog posts' : 'Gallery images' ?></h2><p class="cms-note"><?= $page['slug'] === 'gallery' ? 'Choose an image and add descriptive alt text. Remove an image from this page to close the gap in the gallery.' : 'Add a new item and it will appear on the public page.' ?></p>
+    <form class="cms-upload<?= $page['slug'] === 'gallery' ? ' cms-gallery-add' : '' ?>" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="add_content_item"><input type="hidden" name="section" value="<?= h($page['slug']) ?>"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><?php if ($page['slug'] === 'blogs'): ?><label>Title<input name="title" maxlength="300" required></label><label>Card description<textarea name="description" maxlength="10000" required></textarea></label><?php endif; ?>
       <?php if ($page['slug'] === 'blogs'): ?><label>Article URL slug<input name="article_slug" maxlength="180" placeholder="my-new-article" required></label><label>Full article text<textarea name="article_body" maxlength="100000" rows="10" required></textarea></label><?php endif; ?>
-      <label>Image<select name="image_key" <?= $page['slug'] === 'gallery' ? 'required' : '' ?>><option value="">No image</option><?php foreach ($media as $image): ?><option value="<?= h($image['media_key']) ?>"><?= h($image['file_name']) ?></option><?php endforeach; ?></select></label><label>Image alt text<input name="alt_text" maxlength="255"></label><button class="button" type="submit">Add item</button></form>
-    <?php if (!$contentItems): ?><p class="cms-note">No added items yet.</p><?php endif; ?>
-    <?php foreach ($contentItems as $item): ?><article class="cms-card"><h3>Manage: <?= h($item['title']) ?></h3><form class="cms-upload" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="update_content_item"><input type="hidden" name="section" value="<?= h($page['slug']) ?>"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><label>Title<input name="title" maxlength="300" required value="<?= h((string)$item['title']) ?>"></label><label>Card description<textarea name="description" maxlength="10000" required><?= h((string)$item['description']) ?></textarea></label><?php if ($page['slug']==='blogs'): ?><label>Article URL slug<input name="article_slug" maxlength="180" required value="<?= h((string)$item['article_slug']) ?>"></label><label>Full article text<textarea name="article_body" maxlength="100000" rows="10" required><?= h((string)$item['article_body']) ?></textarea></label><?php endif; ?><label>Image<select name="image_key"><option value="">No image</option><?php foreach ($media as $image): ?><option value="<?= h($image['media_key']) ?>" <?= $image['media_key']===$item['image_key']?'selected':'' ?>><?= h($image['file_name']) ?></option><?php endforeach; ?></select></label><label>Image alt text<input name="alt_text" maxlength="255" value="<?= h((string)$item['alt_text']) ?>"></label><button class="button" type="submit">Save item</button></form><form method="post" action="<?= h(app_url('/admin')) ?>" onsubmit="return confirm('Remove this item from the public <?= h($page['slug']) ?> page?')"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="delete_content_item"><input type="hidden" name="section" value="<?= h($page['slug']) ?>"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><button class="cms-item-remove" type="submit">Remove item</button></form></article><?php endforeach; ?>
+      <label><?= $page['slug'] === 'gallery' ? 'Choose image' : 'Image' ?><select name="image_key" <?= $page['slug'] === 'gallery' ? 'required' : '' ?>><option value="">No image</option><?php foreach ($media as $mediaIndex => $image): ?><option value="<?= h($image['media_key']) ?>"><?= $page['slug'] === 'gallery' ? 'Image ' . ($mediaIndex + 1) : h($image['file_name']) ?></option><?php endforeach; ?></select></label><label>Image alt text<input name="alt_text" maxlength="255"></label><button class="button" type="submit"><?= $page['slug'] === 'gallery' ? 'Add image' : 'Add item' ?></button></form>
+    <?php if (!$contentItems): ?><p class="<?= $page['slug'] === 'gallery' ? 'cms-gallery-empty' : 'cms-note' ?>"><?= $page['slug'] === 'gallery' ? 'No gallery images yet. Add the first one above.' : 'No added items yet.' ?></p><?php endif; ?>
+    <?php if ($page['slug'] === 'gallery'): ?><div class="cms-gallery-grid"><?php endif; ?>
+    <?php foreach ($contentItems as $item): ?><?php if ($page['slug'] === 'gallery'): $previewImage = app_url('/media.php?key=' . rawurlencode((string)$item['image_key'])); ?><article class="cms-gallery-item"><h3>Gallery image</h3><img src="<?= h($previewImage) ?>" alt="<?= h($item['alt_text']) ?>" loading="lazy"><form class="cms-gallery-edit" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="update_content_item"><input type="hidden" name="section" value="gallery"><input type="hidden" name="page" value="gallery"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><label>Image<select name="image_key" required><?php foreach ($media as $mediaIndex => $image): ?><option value="<?= h($image['media_key']) ?>" <?= $image['media_key']===$item['image_key']?'selected':'' ?>>Image <?= $mediaIndex + 1 ?></option><?php endforeach; ?></select></label><label>Alt text<input name="alt_text" maxlength="255" value="<?= h((string)$item['alt_text']) ?>" placeholder="Describe the image"></label><button class="button" type="submit">Save changes</button></form><div class="cms-gallery-actions"><form method="post" action="<?= h(app_url('/admin')) ?>" onsubmit="return confirm('Remove this image from the gallery? The images after it will move up.')"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="delete_content_item"><input type="hidden" name="section" value="gallery"><input type="hidden" name="page" value="gallery"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><button class="cms-item-remove" type="submit">Remove image</button></form></div></article><?php else: ?><article class="cms-card"><h3>Manage: <?= h($item['title']) ?></h3><form class="cms-upload" method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="update_content_item"><input type="hidden" name="section" value="blogs"><input type="hidden" name="page" value="blogs"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><label>Title<input name="title" maxlength="300" required value="<?= h((string)$item['title']) ?>"></label><label>Card description<textarea name="description" maxlength="10000" required><?= h((string)$item['description']) ?></textarea></label><label>Article URL slug<input name="article_slug" maxlength="180" required value="<?= h((string)$item['article_slug']) ?>"></label><label>Full article text<textarea name="article_body" maxlength="100000" rows="10" required><?= h((string)$item['article_body']) ?></textarea></label><label>Image<select name="image_key"><option value="">No image</option><?php foreach ($media as $image): ?><option value="<?= h($image['media_key']) ?>" <?= $image['media_key']===$item['image_key']?'selected':'' ?>><?= h($image['file_name']) ?></option><?php endforeach; ?></select></label><label>Image alt text<input name="alt_text" maxlength="255" value="<?= h((string)$item['alt_text']) ?>"></label><button class="button" type="submit">Save item</button></form><form method="post" action="<?= h(app_url('/admin')) ?>" onsubmit="return confirm('Remove this item from the public blog page?')"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="delete_content_item"><input type="hidden" name="section" value="blogs"><input type="hidden" name="page" value="blogs"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><button class="cms-item-remove" type="submit">Remove item</button></form></article><?php endif; ?><?php endforeach; ?>
+    <?php if ($page['slug'] === 'gallery'): ?></div><?php endif; ?>
   </section><?php endif; ?>
   <section class="cms-card" aria-labelledby="sections-title"><div class="cms-toolbar"><div><h2 id="sections-title">Page sections</h2><p class="cms-note">Show, hide, move, duplicate, or remove sections. Save the page to publish changes.</p></div><button class="button" id="cms-add-section" type="button">Add a section</button></div><div id="cms-section-list" class="cms-section-list"></div></section>
-  <section class="cms-card" aria-labelledby="media-title"><h2 id="media-title">Image library <small>(<?= count($media) ?> stored in MySQL)</small></h2><p class="cms-note">Upload images here, then select a page image and choose a replacement.</p>
+  <?php if ($page['slug'] !== 'gallery'): ?><section class="cms-card" aria-labelledby="media-title"><h2 id="media-title">Image library <small>(<?= count($media) ?> stored in MySQL)</small></h2><p class="cms-note">Upload images here, then select a page image and choose a replacement.</p>
     <form class="cms-upload" method="post" enctype="multipart/form-data" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="upload_image"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><label>Image file<input type="file" name="image" accept="image/webp,image/png,image/jpeg,image/gif" required></label><label>Alt text<input type="text" name="alt_text" maxlength="255" placeholder="Describe the image"></label><button class="button" type="submit">Upload image</button></form>
     <div class="cms-media-list">
     <?php foreach ($media as $image): $imageUrl = app_url('/media.php?key=' . rawurlencode($image['media_key'])); ?>
-      <article class="cms-media-item"><img src="<?= h($imageUrl) ?>" alt="<?= h($image['alt_text']) ?>" loading="lazy"><strong><?= h($image['file_name']) ?></strong><small><?= h($image['alt_text'] ?: 'No alt text set') ?></small><button class="cms-copy" type="button" data-key="<?= h($image['media_key']) ?>" data-use="<?= h('media.php?key=' . rawurlencode($image['media_key'])) ?>" data-alt="<?= h($image['alt_text']) ?>">Use this image</button></article>
+      <article class="cms-media-item"><img src="<?= h($imageUrl) ?>" alt="<?= h($image['alt_text']) ?>" loading="lazy"><form method="post" action="<?= h(app_url('/admin')) ?>"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="update_media_alt"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><input type="hidden" name="media_key" value="<?= h($image['media_key']) ?>"><label>Image alt text<input class="cms-media-alt" name="alt_text" maxlength="255" value="<?= h($image['alt_text']) ?>" aria-label="Image alt text"></label><button class="button" type="submit">Save alt text</button></form><button class="cms-copy" type="button" data-key="<?= h($image['media_key']) ?>" data-use="<?= h('media.php?key=' . rawurlencode($image['media_key'])) ?>" data-alt="<?= h($image['alt_text']) ?>">Use this image</button><form method="post" action="<?= h(app_url('/admin')) ?>" onsubmit="return confirm('Delete this image from the library? Images used by pages cannot be deleted.')"><input type="hidden" name="csrf_token" value="<?= h($token) ?>"><input type="hidden" name="action" value="delete_media"><input type="hidden" name="page" value="<?= h($page['slug']) ?>"><input type="hidden" name="media_key" value="<?= h($image['media_key']) ?>"><button class="cms-item-remove" type="submit">Delete image</button></form></article>
     <?php endforeach; ?>
     </div>
   </section>
+  <?php endif; ?>
   <section class="cms-card cms-help"><h2>Easy editing</h2><ul><li>Click text in the preview and type your change.</li><li>Select words to change their paragraph or heading style, make them bold or italic, create a list, or turn them into a link.</li><li>Click an image, then choose a new one from the image library.</li><li>Use Page sections to show, hide, or reorder sections. Save the page to publish your changes.</li></ul></section>
 </main>
 <script>
 (() => {
   const frame = document.getElementById('homepage-preview');
+  const mediaLibrary = document.getElementById('media-title')?.closest('section');
+  const pageEditor = document.getElementById('homepage-form');
+  if (mediaLibrary && pageEditor && <?= json_encode($page['slug'] === 'gallery') ?>) pageEditor.after(mediaLibrary);
   const content = document.getElementById('homepage-content');
   const imageStatus = document.getElementById('cms-image-status');
   const sectionList = document.getElementById('cms-section-list');
@@ -438,6 +559,8 @@ libxml_use_internal_errors($previousLibxmlSetting);
   const imageAlt = document.getElementById('cms-image-alt');
   const bannerImageSelect = document.getElementById('banner-image-key');
   const bannerImageUpload = document.getElementById('banner-image-upload');
+  let galleryDragging = false;
+  let galleryPointerY = 0;
   let selectedImage = null;
   let selectedLink = null;
   let savedRange = null;
@@ -502,6 +625,101 @@ libxml_use_internal_errors($previousLibxmlSetting);
         event.preventDefault();
         doc.execCommand('insertText', false, text);
       });
+      if (<?= json_encode($page['slug'] === 'gallery') ?>) {
+        const gallery = doc.querySelector('.gallery-grid');
+        if (gallery) {
+          let draggedGalleryCard = null;
+          const addImageBar = doc.createElement('div');
+          addImageBar.className = 'cms-preview-add-image';
+          addImageBar.setAttribute('contenteditable', 'false');
+          addImageBar.style.cssText = 'display:flex;justify-content:center;align-items:center;gap:10px;margin:18px auto;padding:12px;border:2px dashed #9aad8c;border-radius:12px;background:#f5f8f1;';
+          const galleryUploadInput = document.getElementById('gallery-upload-files');
+          const addImageButton = doc.createElement('button');
+          addImageButton.type = 'button';
+          addImageButton.textContent = '+ Add images from your device';
+          addImageButton.style.cssText = 'padding:12px 18px;border:0;border-radius:8px;background:#34552a;color:#fff;font-weight:700;cursor:pointer;';
+          addImageBar.append(addImageButton);
+          gallery.after(addImageBar);
+          addImageButton.addEventListener('click', () => {
+            if (!galleryUploadInput) return;
+            galleryUploadInput.value = '';
+            galleryUploadInput.click();
+          });
+          const selectedFiles = new DataTransfer();
+          const decorateGalleryCard = card => {
+            card.draggable = true;
+            card.style.position = 'relative';
+            if (card.querySelector('.cms-gallery-remove')) return;
+            const removeButton = doc.createElement('button');
+            removeButton.type = 'button';
+            removeButton.className = 'cms-gallery-remove';
+            removeButton.textContent = '×';
+            removeButton.setAttribute('aria-label', 'Remove image from gallery');
+            removeButton.setAttribute('contenteditable', 'false');
+            removeButton.draggable = false;
+            removeButton.style.cssText = 'position:absolute;top:10px;right:10px;z-index:5;width:36px;height:36px;border:0;border-radius:50%;background:#a62e24;color:#fff;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0004;';
+            removeButton.addEventListener('click', event => {
+              event.stopPropagation();
+              card.remove();
+              imageStatus.textContent = 'Image removed from the gallery. Save the page to publish the change.';
+            });
+            card.append(removeButton);
+          };
+          galleryUploadInput?.addEventListener('change', () => {
+            for (const file of Array.from(galleryUploadInput.files || [])) {
+              const uploadIndex = selectedFiles.files.length;
+              selectedFiles.items.add(file);
+              const card = doc.createElement('figure');
+              card.className = 'gallery-card reveal';
+              card.dataset.galleryMediaKey = `upload:${uploadIndex}`;
+              card.dataset.galleryUploadIndex = String(uploadIndex);
+              card.draggable = true;
+              const image = doc.createElement('img');
+              image.src = URL.createObjectURL(file);
+              image.alt = '';
+              image.loading = 'lazy';
+              card.append(image);
+              decorateGalleryCard(card);
+              gallery.append(card);
+            }
+            galleryUploadInput.files = selectedFiles.files;
+            if (selectedFiles.files.length) imageStatus.textContent = 'Selected images added to the end of the gallery. Save the page to upload and publish them.';
+          });
+          doc.querySelectorAll('.gallery-card').forEach(decorateGalleryCard);
+          doc.addEventListener('dragstart', event => {
+            const card = event.target.closest('.gallery-card');
+            if (card) {
+              galleryDragging = true;
+              draggedGalleryCard = card;
+              event.dataTransfer.setData('application/x-gallery-card', 'move');
+              event.dataTransfer.effectAllowed = 'move';
+            }
+          });
+          gallery.addEventListener('dragover', event => { event.preventDefault(); });
+          doc.addEventListener('dragover', event => {
+            galleryPointerY = frame.getBoundingClientRect().top + event.clientY;
+            const edge = 72;
+            const frameTop = event.clientY;
+            const frameBottom = frame.clientHeight - event.clientY;
+            if (frameTop < edge) doc.documentElement.scrollTop = Math.max(0, doc.documentElement.scrollTop - 22);
+            else if (frameBottom < edge) doc.documentElement.scrollTop += 22;
+            if (galleryPointerY < edge) window.scrollBy(0, -24);
+            else if (galleryPointerY > window.innerHeight - edge) window.scrollBy(0, 24);
+          });
+          gallery.addEventListener('drop', event => {
+            event.preventDefault();
+            const targetCard = event.target.closest('.gallery-card');
+            const moveCard = event.dataTransfer.getData('application/x-gallery-card');
+            if (moveCard) {
+              if (draggedGalleryCard && targetCard && draggedGalleryCard !== targetCard) gallery.insertBefore(draggedGalleryCard, targetCard);
+              else if (draggedGalleryCard && !targetCard) gallery.append(draggedGalleryCard);
+              draggedGalleryCard = null;
+              return;
+            }
+          });
+          doc.addEventListener('dragend', () => { galleryDragging = false; draggedGalleryCard = null; });
+        }
+      }
       doc.body.addEventListener('click', event => {
         const image = event.target.closest('img');
         if (image) {
@@ -627,7 +845,9 @@ libxml_use_internal_errors($previousLibxmlSetting);
   document.getElementById('cms-image-remove').addEventListener('click', () => {
     if (!selectedImage || !confirm('Remove this image from the page? Save the page to publish the change.')) return;
     const wasBanner = selectedImage === frame.contentDocument.querySelector('main img');
-    selectedImage.remove();
+    const galleryCard = selectedImage.closest('.gallery-card');
+    if (galleryCard) galleryCard.remove();
+    else selectedImage.remove();
     selectedImage = null;
     imagePanel.hidden = true;
     if (wasBanner) {
@@ -668,15 +888,56 @@ libxml_use_internal_errors($previousLibxmlSetting);
       bannerImage.src = <?= json_encode(app_url('/media.php?key='), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + encodeURIComponent(bannerImageKey);
       bannerImage.alt = document.getElementById('banner-image-alt').value.trim();
     }
+    const galleryItemsField = document.getElementById('gallery-items-json');
+    if (galleryItemsField) {
+      doc.querySelector('.cms-preview-add-image')?.remove();
+      doc.querySelectorAll('.cms-gallery-remove').forEach(removeButton => removeButton.remove());
+      galleryItemsField.value = JSON.stringify(Array.from(doc.querySelectorAll('.gallery-grid .gallery-card')).map(card => ({
+        id: card.dataset.galleryId || '',
+        key: card.dataset.galleryMediaKey || card.querySelector('img')?.src.match(/[?&]key=([^&#]+)/)?.[1] || '',
+        alt: card.querySelector('img')?.alt || ''
+      })));
+    }
     content.value = '<!doctype html>\n' + doc.documentElement.outerHTML;
   });
+  if (<?= json_encode($page['slug'] === 'gallery') ?>) {
+    window.addEventListener('dragover', event => {
+      galleryPointerY = event.clientY;
+      if (galleryDragging && galleryPointerY < 76) window.scrollBy(0, -24);
+      else if (galleryDragging && galleryPointerY > window.innerHeight - 76) window.scrollBy(0, 24);
+    });
+    document.querySelectorAll('[data-add-gallery]').forEach(addButton => {
+      addButton.addEventListener('click', () => {
+        const gallery = frame.contentDocument.querySelector('.gallery-grid');
+        if (!gallery) { imageStatus.textContent = 'The gallery section is missing from the page preview.'; return; }
+        const mediaCard = addButton.closest('.cms-media-item');
+        const key = addButton.dataset.key;
+        const alt = mediaCard?.querySelector('.cms-media-alt')?.value.trim() || '';
+        const image = frame.contentDocument.createElement('img');
+        image.src = addButton.dataset.use;
+        image.alt = alt;
+        image.loading = 'lazy';
+        const galleryCard = frame.contentDocument.createElement('figure');
+        galleryCard.className = 'gallery-card reveal';
+        galleryCard.dataset.galleryMediaKey = key;
+        galleryCard.draggable = true;
+        galleryCard.append(image);
+        gallery.append(galleryCard);
+        frame.scrollIntoView({behavior:'smooth',block:'center'});
+        gallery.scrollIntoView({behavior:'smooth',block:'center'});
+        imageStatus.textContent = 'Image added to the end of the gallery. Save the page to publish it.';
+      });
+    });
+  }
   document.querySelectorAll('[data-use]').forEach(item => item.addEventListener('click', () => {
     if (!selectedImage) {
       imageStatus.textContent = 'Select an image in the preview first.';
       return;
     }
     selectedImage.src = item.dataset.use;
-    selectedImage.alt = item.dataset.alt || '';
+    const mediaCard = item.closest('.cms-media-item');
+    selectedImage.alt = mediaCard?.querySelector('.cms-media-alt')?.value.trim() || '';
+    item.dataset.alt = selectedImage.alt;
     if (selectedImage === frame.contentDocument.querySelector('main img')) {
       bannerImageSelect.value = item.dataset.key;
       document.getElementById('banner-image-alt').value = selectedImage.alt;
@@ -685,6 +946,13 @@ libxml_use_internal_errors($previousLibxmlSetting);
     selectedImage = null;
     imagePanel.hidden = true;
     imageStatus.textContent = 'Image replaced. Save the page to keep the change.';
+  }));
+  document.querySelectorAll('.cms-media-alt').forEach(input => input.addEventListener('input', () => {
+    const card = input.closest('.cms-media-item');
+    const image = card?.querySelector('img');
+    const useButton = card?.querySelector('[data-use]');
+    if (image) image.alt = input.value.trim();
+    if (useButton) useButton.dataset.alt = input.value.trim();
   }));
   bannerImageSelect.addEventListener('change', () => {
     bannerImageUpload.value = '';

@@ -252,10 +252,10 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
     $body = $dom->getElementsByTagName('body')->item(0);
     if ($head) {
         foreach ($xpath->query('//script[contains(@src,"homepage.js")]') as $script) {
-            $script->setAttribute('src', app_url('/assets/homepage.js?v=20261201-1'));
+            $script->setAttribute('src', app_url('/assets/homepage.js?v=20261203-9'));
         }
         foreach ($xpath->query('//link[contains(@href,"styles.css")]') as $stylesheet) {
-            $stylesheet->setAttribute('href', app_url('/styles.css?v=20261201-34'));
+            $stylesheet->setAttribute('href', app_url('/styles.css?v=20261203-37'));
         }
         if (!$xpath->query('//link[contains(concat(" ",normalize-space(@rel)," ")," icon ")]')->length) {
             $icon = $dom->createElement('link');
@@ -449,20 +449,30 @@ function cms_render_html(string $html, ?array $settings = null, array $allPages 
                             $main->appendChild($section);
                         }
                     }
-                    $items = $pdo->prepare('SELECT title,description,image_key,alt_text,article_slug FROM cms_content_items WHERE section=:section ORDER BY sort_order,id');
+                    $items = $pdo->prepare('SELECT id,title,description,image_key,alt_text,article_slug FROM cms_content_items WHERE section=:section ORDER BY sort_order,id');
                     $items->execute(['section'=>$slug]);
                     $gridClass = $slug === 'blogs' ? 'blog-card-grid' : 'gallery-grid';
                     $grid = $xpath->query('//*[contains(concat(" ",normalize-space(@class)," ")," ' . $gridClass . ' ")]')->item(0);
-                    if ($grid) foreach ($items->fetchAll() as $item) {
+                    $contentRows = $items->fetchAll();
+                    if ($grid && $slug === 'gallery') {
+                        while ($grid->firstChild) $grid->removeChild($grid->firstChild);
+                    }
+                    if ($grid) foreach ($contentRows as $item) {
                         $card = $dom->createElement($slug === 'blogs' ? 'article' : 'figure');
                         $card->setAttribute('class', $slug === 'blogs' ? 'blog-card reveal' : 'gallery-card reveal');
+                        if ($slug === 'gallery') {
+                            $card->setAttribute('data-gallery-id', (string)$item['id']);
+                            $card->setAttribute('data-gallery-media-key', (string)$item['image_key']);
+                        }
                         if ($slug === 'blogs' && $item['image_key'] !== '') { $image=$dom->createElement('img'); $image->setAttribute('src',app_url('/media.php?key='.rawurlencode((string)$item['image_key']))); $image->setAttribute('alt',(string)$item['alt_text']); $image->setAttribute('loading','lazy'); $card->appendChild($image); }
                         if ($slug === 'gallery' && $item['image_key'] !== '') {
                             $image = $dom->createElement('img'); $image->setAttribute('src', app_url('/media.php?key=' . rawurlencode($item['image_key']))); $image->setAttribute('alt', (string)$item['alt_text']); $image->setAttribute('loading','lazy'); $card->appendChild($image);
                         }
                         if ($slug === 'blogs') { $eyebrow=$dom->createElement('p','BLOG'); $eyebrow->setAttribute('class','eyebrow'); $card->appendChild($eyebrow); }
-                        $title=$dom->createElement('h3'); $title->textContent=(string)$item['title']; $card->appendChild($title);
-                        $description=$dom->createElement($slug === 'gallery' ? 'figcaption' : 'p'); $description->textContent=(string)$item['description']; $card->appendChild($description);
+                        if ($slug === 'blogs') {
+                            $title=$dom->createElement('h3'); $title->textContent=(string)$item['title']; $card->appendChild($title);
+                            $description=$dom->createElement('p'); $description->textContent=(string)$item['description']; $card->appendChild($description);
+                        }
                         if ($slug === 'blogs' && $item['article_slug'] !== '') { $link=$dom->createElement('a','Read article →'); $link->setAttribute('class','text-link'); $link->setAttribute('href',app_url('/blogs?post='.rawurlencode((string)$item['article_slug']))); $card->appendChild($link); }
                         $grid->appendChild($card);
                     }
