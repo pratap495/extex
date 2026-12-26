@@ -22,7 +22,12 @@ try {
         exit('Page not found.');
     }
     header('Content-Type: text/html; charset=utf-8');
-    echo cms_render_html((string)$page['document_html'], $page, cms_pages($pdo), cms_site_settings($pdo), cms_social_links($pdo), $pdo);
+    $html = cms_render_html((string)$page['document_html'], $page, cms_pages($pdo), cms_site_settings($pdo), cms_social_links($pdo), $pdo);
+    if ($slug === 'capabilities') {
+        // Stored CMS documents can still contain the removed capability buttons.
+        $html = preg_replace('~<a\b[^>]*>\s*Discuss this capability\b(?:(?!</a>).)*</a>~is', '', $html);
+    }
+    echo $html;
 } catch (Throwable $exception) {
     error_log('CMS page failed: ' . $exception->getMessage());
     http_response_code(503);

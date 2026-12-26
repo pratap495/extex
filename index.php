@@ -25,6 +25,8 @@ try {
     $html = preg_replace('/<img\b[^>]*class="hero-image"[^>]*>/i', $heroVideo, $html);
     $html = preg_replace('/<div\b[^>]*class="hero-actions"[^>]*>.*?<\/div>/is', '', $html);
     $html = preg_replace('/<a\b[^>]*class="back-top"[^>]*>.*?<\/a>/is', '', $html);
+    // The homepage About Us section has no Read More button.
+    $html = preg_replace('~<a\b[^>]*class="button"[^>]*>\s*Read More\b(?:(?!</a>).)*</a>~is', '', $html);
     // CMS documents can retain an older script URL after deployment.
     $html = preg_replace('~assets/homepage\.js(?:\?v=[^"\']*)?~', 'assets/homepage.js?v=20261203-9', $html);
     echo $html;
